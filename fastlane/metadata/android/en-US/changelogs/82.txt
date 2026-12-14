@@ -1,0 +1,3 @@
+• Sharing over a slow connection such as mobile data: your phone no longer downloads several times more than it passes on, and connections don't slow down while a download is running.
+• A share reached through a TCP relay recovers by itself when its connection to the relay dies without notice.
+• Security fixes in libraries the app uses.
