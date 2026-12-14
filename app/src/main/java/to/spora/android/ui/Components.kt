@@ -205,6 +205,8 @@ fun SporaToggle(
 // behind it (tabs, pager, toggles) is non-interactive and hidden from
 // accessibility, and the content stays above the keyboard via imePadding.
 // The scrim is solid surface-bg — content behind is not visible (design rule).
+// Touches that start right after its window gains focus are dropped
+// (RefocusTouchGuard): they were meant for a prompt that covered it.
 @Composable
 fun ModalOverlay(
     visible: Boolean,
@@ -229,10 +231,12 @@ fun ModalOverlay(
                     .isAppearanceLightStatusBars = true
             }
         }
+        val touchGuard = rememberRefocusTouchGuard()
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(SurfaceBg)
+                .dropTouches(touchGuard)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
