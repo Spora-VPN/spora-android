@@ -686,48 +686,6 @@ fun SmallIconButton(
     }
 }
 
-// The barcode strip — Spora's data-viz language. Deterministic (seeded),
-// 2dp bars at 3 quantized heights. Pure activity texture, aria-hidden.
-@Composable
-fun Barcode(
-    seed: Int,
-    modifier: Modifier = Modifier,
-    height: androidx.compose.ui.unit.Dp = 18.dp,
-    color: Color = ColorSuccessDot,
-    opacity: Float = 0.75f,
-) {
-    androidx.compose.foundation.Canvas(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(height),
-    ) {
-        val barWidth = 2.dp.toPx()
-        val gap = 2.dp.toPx()
-        val bars = ((size.width + gap) / (barWidth + gap)).toInt()
-        var t = seed
-        for (i in 0 until bars) {
-            // mulberry32 — matches the design system's deterministic strips
-            t += 0x6D2B79F5.toInt()
-            var r = t xor (t ushr 15)
-            r *= (1 or t)
-            r = r xor (r + ((r xor (r ushr 7)) * (61 or r)))
-            val v = ((r xor (r ushr 14)).toUInt().toDouble() / 4294967296.0)
-            val h = when {
-                v > 0.82 -> size.height
-                v > 0.5 -> size.height * 0.6f
-                else -> size.height * 0.3f
-            }
-            drawRoundRect(
-                color = color,
-                alpha = opacity,
-                topLeft = Offset(i * (barWidth + gap), size.height - h),
-                size = Size(barWidth, h),
-                cornerRadius = CornerRadius(1.dp.toPx()),
-            )
-        }
-    }
-}
-
 // Empty list state: dashed hairline card with a muted mark.
 @Composable
 fun EmptyStateCard(
@@ -783,7 +741,7 @@ fun EmptyStateCard(
 }
 
 // Shared list item for both tabs — solid card, hairline border, shape-coded
-// status, squared toggle; a barcode activity strip on live share items.
+// status, squared toggle; the activity strip on live items.
 @Composable
 fun ConnectionCard(
     name: String,
@@ -795,8 +753,10 @@ fun ConnectionCard(
     url: String? = null,
     errorText: String? = null,
     statusColor: Color = TextMuted,
-    showBarcode: Boolean = false,
-    barcodeSeed: Int = 11,
+    // The activity strip, under a live share or connection; the handle of
+    // its run (none: idle dots).
+    showActivity: Boolean = false,
+    activityHandle: Int? = null,
     onShareAgain: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null,
     // What the user can do about the error (a label and its action)
@@ -813,7 +773,7 @@ fun ConnectionCard(
                 start = 14.dp,
                 end = 14.dp,
                 top = 12.dp,
-                bottom = if (showBarcode) 10.dp else 12.dp,
+                bottom = if (showActivity) 10.dp else 12.dp,
             ),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -888,8 +848,8 @@ fun ConnectionCard(
                 )
             }
         }
-        if (showBarcode) {
-            Barcode(seed = barcodeSeed)
+        if (showActivity) {
+            ActivityStrip(handle = activityHandle)
         }
     }
 }

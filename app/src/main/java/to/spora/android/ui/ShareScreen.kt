@@ -295,8 +295,8 @@ private fun ShareConnectionList(
                         ShareForegroundService.stopConnection(context, connection.id)
                     }
                 },
-                showBarcode = isActive,
-                barcodeSeed = connection.id.hashCode(),
+                showActivity = isActive,
+                activityHandle = uiState.activeShares[connection.id]?.handle,
                 onShareAgain = if (isActive && url != null) {
                     { shareUrl(context, url) }
                 } else null,

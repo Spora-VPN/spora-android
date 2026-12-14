@@ -13,6 +13,8 @@ data class ConnectUiState(
     val errorConnectionId: String? = null,
     val savedConnections: List<SavedUseConnection> = emptyList(),
     val activeConnectionId: String? = null,
+    /** The connected tunnel's FFI handle, for its activity strip. */
+    val tunnelHandle: Int? = null,
 )
 
 // All mutations go through MutableStateFlow.update so concurrent writers
@@ -54,6 +56,7 @@ object ConnectState {
             it.copy(
                 isConnecting = true,
                 isConnected = false,
+                tunnelHandle = null,
                 error = null,
                 errorConnectionId = null,
                 activeConnectionId = connectionId,
@@ -61,9 +64,10 @@ object ConnectState {
         }
     }
 
-    fun connected() {
+    fun connected(tunnelHandle: Int? = null) {
         _uiState.update {
             it.copy(
+                tunnelHandle = tunnelHandle,
                 isConnected = true,
                 isConnecting = false,
                 error = null,
@@ -77,6 +81,7 @@ object ConnectState {
         _uiState.update {
             it.copy(
                 isConnected = false,
+                tunnelHandle = null,
                 isConnecting = false,
                 error = error,
                 errorConnectionId = it.activeConnectionId,
@@ -89,6 +94,7 @@ object ConnectState {
         _uiState.update {
             it.copy(
                 isConnected = false,
+                tunnelHandle = null,
                 isConnecting = false,
                 error = error,
                 errorConnectionId = connectionId,
@@ -105,6 +111,7 @@ object ConnectState {
         _uiState.update {
             it.copy(
                 isConnected = false,
+                tunnelHandle = null,
                 isConnecting = false,
                 activeConnectionId = null,
             )
@@ -115,6 +122,7 @@ object ConnectState {
         _uiState.update {
             it.copy(
                 isConnected = false,
+                tunnelHandle = null,
                 isConnecting = false,
                 error = null,
                 errorConnectionId = null,

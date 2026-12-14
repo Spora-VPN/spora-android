@@ -200,6 +200,8 @@ fun UseScreen(
                                         ConnectVpnService.disconnect(context)
                                     }
                                 },
+                                showActivity = isThisConnected,
+                                activityHandle = uiState.tunnelHandle,
                                 onDelete = if (!isThisActive) {
                                     { deleteConnectionId = connection.id }
                                 } else null,

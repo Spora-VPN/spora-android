@@ -701,6 +701,8 @@ internal object IntegrityCheckingUniffiLib {
     }
     external fun uniffi_spora_ffi_checksum_func_acknowledge_telemetry_notice(
     ): Short
+    external fun uniffi_spora_ffi_checksum_func_activity_levels(
+    ): Short
     external fun uniffi_spora_ffi_checksum_func_connect(
     ): Short
     external fun uniffi_spora_ffi_checksum_func_connect_utun(
@@ -749,6 +751,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Short
     external fun uniffi_spora_ffi_checksum_func_telemetry_status(
     ): Short
+    external fun uniffi_spora_ffi_checksum_func_traffic_activity(
+    ): Short
     external fun uniffi_spora_ffi_checksum_func_write_crash(
     ): Short
     external fun uniffi_spora_ffi_checksum_method_eventcallback_on_event(
@@ -774,169 +778,173 @@ internal object UniffiLib {
         
     }
     external fun uniffi_spora_ffi_fn_init_callback_vtable_eventcallback(`vtable`: UniffiVTableCallbackInterfaceEventCallback,
-    ): Unit
-    external fun uniffi_spora_ffi_fn_init_callback_vtable_mtucallback(`vtable`: UniffiVTableCallbackInterfaceMtuCallback,
-    ): Unit
-    external fun uniffi_spora_ffi_fn_init_callback_vtable_socketprotectorcallback(`vtable`: UniffiVTableCallbackInterfaceSocketProtectorCallback,
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_acknowledge_telemetry_notice(uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_connect(`url`: RustBuffer.ByValue,`tunFd`: Int,`protector`: Long,`mtuCallback`: RustBuffer.ByValue,`recordDir`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Int
-    external fun uniffi_spora_ffi_fn_func_connect_utun(`url`: RustBuffer.ByValue,`tunFd`: Int,`protector`: RustBuffer.ByValue,`mtuCallback`: RustBuffer.ByValue,`eventCallback`: RustBuffer.ByValue,`recordDir`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Int
-    external fun uniffi_spora_ffi_fn_func_disconnect(`handle`: Int,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_dns_forwarder_address(uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_export_bug_report(`outPath`: RustBuffer.ByValue,`note`: RustBuffer.ByValue,`platformInfo`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_init_android_logging(uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_init_logging(`logDir`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_init_service(`config`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_log_line(`level`: RustBuffer.ByValue,`tag`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_make_share(`own`: RustBuffer.ByValue,`useSpora`: Byte,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_refresh_relays(uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_relay_access_status(uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_set_keepalive(`handle`: Int,`intervalSecs`: Int,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_set_network_state(`kind`: RustBuffer.ByValue,`validated`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_set_share_dns_servers(`handle`: Int,`servers`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_set_telemetry_enabled(`enabled`: Byte,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_share_id(`shareBlob`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_share_relays(`shareBlob`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_share_url(`shareBlob`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_start_share(`shareBlob`: RustBuffer.ByValue,`protector`: RustBuffer.ByValue,`connLogDir`: RustBuffer.ByValue,`connLogRetentionDays`: RustBuffer.ByValue,`connLogSessionsOnly`: Byte,`recordDir`: RustBuffer.ByValue,`stunServers`: RustBuffer.ByValue,`connLogSweepSiblings`: Byte,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_stop_share(`handle`: Int,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_sweep_conn_logs(`connLogRoot`: RustBuffer.ByValue,`connLogRetentionDays`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
-    external fun uniffi_spora_ffi_fn_func_telemetry_nudge(uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun uniffi_spora_ffi_fn_func_telemetry_status(uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_spora_ffi_fn_func_write_crash(`source`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun ffi_spora_ffi_rustbuffer_alloc(`size`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun ffi_spora_ffi_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun ffi_spora_ffi_rustbuffer_free(`buf`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
-    external fun ffi_spora_ffi_rustbuffer_reserve(`buf`: RustBuffer.ByValue,`additional`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun ffi_spora_ffi_rust_future_poll_u8(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_u8(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_u8(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_u8(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Byte
-    external fun ffi_spora_ffi_rust_future_poll_i8(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_i8(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_i8(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_i8(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Byte
-    external fun ffi_spora_ffi_rust_future_poll_u16(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_u16(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_u16(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_u16(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Short
-    external fun ffi_spora_ffi_rust_future_poll_i16(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_i16(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_i16(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_i16(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Short
-    external fun ffi_spora_ffi_rust_future_poll_u32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_u32(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_u32(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_u32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Int
-    external fun ffi_spora_ffi_rust_future_poll_i32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_i32(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_i32(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_i32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Int
-    external fun ffi_spora_ffi_rust_future_poll_u64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_u64(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_u64(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_u64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
-    external fun ffi_spora_ffi_rust_future_poll_i64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_i64(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_i64(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_i64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Long
-    external fun ffi_spora_ffi_rust_future_poll_f32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_f32(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_f32(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_f32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Float
-    external fun ffi_spora_ffi_rust_future_poll_f64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_f64(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_f64(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_f64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Double
-    external fun ffi_spora_ffi_rust_future_poll_rust_buffer(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_rust_buffer(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_rust_buffer(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_rust_buffer(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun ffi_spora_ffi_rust_future_poll_void(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_cancel_void(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_free_void(`handle`: Long,
-    ): Unit
-    external fun ffi_spora_ffi_rust_future_complete_void(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): Unit
+): Unit
+external fun uniffi_spora_ffi_fn_init_callback_vtable_mtucallback(`vtable`: UniffiVTableCallbackInterfaceMtuCallback,
+): Unit
+external fun uniffi_spora_ffi_fn_init_callback_vtable_socketprotectorcallback(`vtable`: UniffiVTableCallbackInterfaceSocketProtectorCallback,
+): Unit
+external fun uniffi_spora_ffi_fn_func_acknowledge_telemetry_notice(uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_activity_levels(`perSecond`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_connect(`url`: RustBuffer.ByValue,`tunFd`: Int,`protector`: Long,`mtuCallback`: RustBuffer.ByValue,`recordDir`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Int
+external fun uniffi_spora_ffi_fn_func_connect_utun(`url`: RustBuffer.ByValue,`tunFd`: Int,`protector`: RustBuffer.ByValue,`mtuCallback`: RustBuffer.ByValue,`eventCallback`: RustBuffer.ByValue,`recordDir`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Int
+external fun uniffi_spora_ffi_fn_func_disconnect(`handle`: Int,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_dns_forwarder_address(uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_export_bug_report(`outPath`: RustBuffer.ByValue,`note`: RustBuffer.ByValue,`platformInfo`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_init_android_logging(uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_init_logging(`logDir`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_init_service(`config`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_log_line(`level`: RustBuffer.ByValue,`tag`: RustBuffer.ByValue,`message`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_make_share(`own`: RustBuffer.ByValue,`useSpora`: Byte,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_refresh_relays(uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_relay_access_status(uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_set_keepalive(`handle`: Int,`intervalSecs`: Int,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_set_network_state(`kind`: RustBuffer.ByValue,`validated`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_set_share_dns_servers(`handle`: Int,`servers`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_set_telemetry_enabled(`enabled`: Byte,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_share_id(`shareBlob`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_share_relays(`shareBlob`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_share_url(`shareBlob`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_start_share(`shareBlob`: RustBuffer.ByValue,`protector`: RustBuffer.ByValue,`connLogDir`: RustBuffer.ByValue,`connLogRetentionDays`: RustBuffer.ByValue,`connLogSessionsOnly`: Byte,`recordDir`: RustBuffer.ByValue,`stunServers`: RustBuffer.ByValue,`connLogSweepSiblings`: Byte,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_stop_share(`handle`: Int,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_sweep_conn_logs(`connLogRoot`: RustBuffer.ByValue,`connLogRetentionDays`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Long
+external fun uniffi_spora_ffi_fn_func_telemetry_nudge(uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_func_telemetry_status(uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_traffic_activity(`handle`: Int,`bars`: Int,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun uniffi_spora_ffi_fn_func_write_crash(`source`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun ffi_spora_ffi_rustbuffer_alloc(`size`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun ffi_spora_ffi_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun ffi_spora_ffi_rustbuffer_free(`buf`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun ffi_spora_ffi_rustbuffer_reserve(`buf`: RustBuffer.ByValue,`additional`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun ffi_spora_ffi_rust_future_poll_u8(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_u8(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_u8(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_u8(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Byte
+external fun ffi_spora_ffi_rust_future_poll_i8(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_i8(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_i8(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_i8(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Byte
+external fun ffi_spora_ffi_rust_future_poll_u16(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_u16(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_u16(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_u16(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Short
+external fun ffi_spora_ffi_rust_future_poll_i16(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_i16(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_i16(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_i16(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Short
+external fun ffi_spora_ffi_rust_future_poll_u32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_u32(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_u32(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_u32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Int
+external fun ffi_spora_ffi_rust_future_poll_i32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_i32(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_i32(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_i32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Int
+external fun ffi_spora_ffi_rust_future_poll_u64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_u64(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_u64(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_u64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Long
+external fun ffi_spora_ffi_rust_future_poll_i64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_i64(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_i64(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_i64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Long
+external fun ffi_spora_ffi_rust_future_poll_f32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_f32(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_f32(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_f32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Float
+external fun ffi_spora_ffi_rust_future_poll_f64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_f64(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_f64(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_f64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Double
+external fun ffi_spora_ffi_rust_future_poll_rust_buffer(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_rust_buffer(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_rust_buffer(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_rust_buffer(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): RustBuffer.ByValue
+external fun ffi_spora_ffi_rust_future_poll_void(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_cancel_void(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_free_void(`handle`: Long,
+): Unit
+external fun ffi_spora_ffi_rust_future_complete_void(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+
     
-        
 }
 
 private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
@@ -951,6 +959,9 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_spora_ffi_checksum_func_acknowledge_telemetry_notice() != 40316.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_spora_ffi_checksum_func_activity_levels() != 13763.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_spora_ffi_checksum_func_connect() != 23655.toShort()) {
@@ -1023,6 +1034,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_spora_ffi_checksum_func_telemetry_status() != 30488.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_spora_ffi_checksum_func_traffic_activity() != 28737.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_spora_ffi_checksum_func_write_crash() != 5714.toShort()) {
@@ -3277,6 +3291,34 @@ public object FfiConverterOptionalTypeSocketProtectorCallback: FfiConverterRustB
 /**
  * @suppress
  */
+public object FfiConverterSequenceULong: FfiConverterRustBuffer<List<kotlin.ULong>> {
+    override fun read(buf: ByteBuffer): List<kotlin.ULong> {
+        val len = buf.getInt()
+        return List<kotlin.ULong>(len) {
+            FfiConverterULong.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.ULong>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterULong.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.ULong>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterULong.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.String>> {
     override fun read(buf: ByteBuffer): List<kotlin.String> {
         val len = buf.getInt()
@@ -3375,6 +3417,21 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
         _status)
 }
     
+    
+
+        /**
+         * The activity strip's bars for per-second byte counts, oldest first:
+         * the mapping [`traffic_activity`] applies, for an app's demo and debug
+         * states (which draw made-up traffic) to go through the same one.
+         */ fun `activityLevels`(`perSecond`: List<kotlin.ULong>): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_spora_ffi_fn_func_activity_levels(
+    
+        FfiConverterSequenceULong.lower(`perSecond`),_status)
+}
+    )
+    }
     
 
         /**
@@ -3817,6 +3874,27 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
     UniffiLib.uniffi_spora_ffi_fn_func_telemetry_status(
     
         _status)
+}
+    )
+    }
+    
+
+        /**
+         * The activity strip of a running share or connection (the handle
+         * `start_share`, `connect` or `connect_utun` returned): one bar for each of
+         * its last `bars` whole seconds (at most 600), oldest first. 0 = idle (the
+         * strip draws a dot), 1, 2 and 3 = a bar of 30%, 60% and the full height
+         * (spora-core's `traffic::activity_levels`: a log scale over the window,
+         * with a floor). Seconds before the run began are idle. Cheap — no I/O, no
+         * waiting — so call it on the main thread once a second while the strip is
+         * on screen. A stopped run's handle is `InvalidHandle`.
+         */
+    @Throws(TunnelException::class) fun `trafficActivity`(`handle`: kotlin.Int, `bars`: kotlin.UInt): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    uniffiRustCallWithError(TunnelException) { _status ->
+    UniffiLib.uniffi_spora_ffi_fn_func_traffic_activity(
+    
+        FfiConverterInt.lower(`handle`),FfiConverterUInt.lower(`bars`),_status)
 }
     )
     }

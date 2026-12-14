@@ -30,6 +30,7 @@ Then **Read the PNG** to see the screen, or `scripts/emu.sh dump` and Read the X
 | `connect-connecting` / `connect-connected` | `--es id debug-use-1` | client-side states (id selects which saved item shows active) |
 | `connect-failed` | `--es err CONNECT_FAILED --es id debug-use-1` | sets ConnectState.error (err = any UserError name, default GENERIC) |
 | `connect-disconnected` | | back to idle |
+| `traffic` | `--es kind browse` (default) / `download` / `idle` / `off` | made-up traffic for every activity strip (live share and connected cards), mapped by the core like real traffic; `off` reads the real runs again (an injected state has none: idle dots) |
 | `reset` | | reload real persisted data |
 
 Toggling a *seeded* share on in the UI calls the real `startShare()` FFI with a bogus share and fails — useful for exercising the real error path. `share-failed --es err SHARE_LINK_LOST` shows a share made under a lost device identity, with its MAKE A NEW LINK action.

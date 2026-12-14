@@ -180,7 +180,7 @@ class ConnectVpnService : VpnService() {
             // reading the screen state and applying it.
             withContext(Dispatchers.Main) {
                 if (cancelRequested) return@withContext
-                ConnectState.connected()
+                ConnectState.connected(tunnelHandle)
 
                 // Toggle keepalive based on screen state
                 val filter = IntentFilter().apply {
