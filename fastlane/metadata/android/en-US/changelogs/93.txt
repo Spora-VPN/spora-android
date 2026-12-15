@@ -1,0 +1,3 @@
+• A running share or connection now shows its real traffic on its card, one bar a second.
+• When you share: a fast site no longer sends your phone far more than the person connected to you can take in.
+• Opening a link for the first time: a second tap on the notification permission prompt no longer closes the link's window.
