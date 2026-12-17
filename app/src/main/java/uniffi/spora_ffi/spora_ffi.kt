@@ -30,6 +30,9 @@ import java.nio.CharBuffer
 import java.nio.charset.CodingErrorAction
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.ConcurrentHashMap
+import android.os.Build
+import androidx.annotation.RequiresApi
+import java.util.concurrent.atomic.AtomicBoolean
 
 // This is a helper for safely working with byte buffers returned from the Rust code.
 // A rust-owned buffer is represented by its capacity, its current length, and a
@@ -755,6 +758,12 @@ internal object IntegrityCheckingUniffiLib {
     ): Short
     external fun uniffi_spora_ffi_checksum_func_write_crash(
     ): Short
+    external fun uniffi_spora_ffi_checksum_method_connectcanceller_cancel(
+    ): Short
+    external fun uniffi_spora_ffi_checksum_method_connectcanceller_is_cancelled(
+    ): Short
+    external fun uniffi_spora_ffi_checksum_constructor_connectcanceller_new(
+    ): Short
     external fun uniffi_spora_ffi_checksum_method_eventcallback_on_event(
     ): Short
     external fun uniffi_spora_ffi_checksum_method_mtucallback_on_mtu(
@@ -769,6 +778,11 @@ internal object IntegrityCheckingUniffiLib {
 
 internal object UniffiLib {
     
+    // The Cleaner for the whole library
+    internal val CLEANER: UniffiCleaner by lazy {
+        UniffiCleaner.create()
+    }
+    
 
     init {
         Native.register(UniffiLib::class.java, findLibraryName(componentName = "spora_ffi"))
@@ -777,7 +791,17 @@ internal object UniffiLib {
         uniffiCallbackInterfaceSocketProtectorCallback.register(this)
         
     }
-    external fun uniffi_spora_ffi_fn_init_callback_vtable_eventcallback(`vtable`: UniffiVTableCallbackInterfaceEventCallback,
+    external fun uniffi_spora_ffi_fn_clone_connectcanceller(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Long
+external fun uniffi_spora_ffi_fn_free_connectcanceller(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_constructor_connectcanceller_new(uniffi_out_err: UniffiRustCallStatus, 
+): Long
+external fun uniffi_spora_ffi_fn_method_connectcanceller_cancel(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
+external fun uniffi_spora_ffi_fn_method_connectcanceller_is_cancelled(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Byte
+external fun uniffi_spora_ffi_fn_init_callback_vtable_eventcallback(`vtable`: UniffiVTableCallbackInterfaceEventCallback,
 ): Unit
 external fun uniffi_spora_ffi_fn_init_callback_vtable_mtucallback(`vtable`: UniffiVTableCallbackInterfaceMtuCallback,
 ): Unit
@@ -787,9 +811,9 @@ external fun uniffi_spora_ffi_fn_func_acknowledge_telemetry_notice(uniffi_out_er
 ): Unit
 external fun uniffi_spora_ffi_fn_func_activity_levels(`perSecond`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
-external fun uniffi_spora_ffi_fn_func_connect(`url`: RustBuffer.ByValue,`tunFd`: Int,`protector`: Long,`mtuCallback`: RustBuffer.ByValue,`recordDir`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+external fun uniffi_spora_ffi_fn_func_connect(`url`: RustBuffer.ByValue,`tunFd`: Int,`protector`: Long,`mtuCallback`: RustBuffer.ByValue,`recordDir`: RustBuffer.ByValue,`canceller`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
 ): Int
-external fun uniffi_spora_ffi_fn_func_connect_utun(`url`: RustBuffer.ByValue,`tunFd`: Int,`protector`: RustBuffer.ByValue,`mtuCallback`: RustBuffer.ByValue,`eventCallback`: RustBuffer.ByValue,`recordDir`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+external fun uniffi_spora_ffi_fn_func_connect_utun(`url`: RustBuffer.ByValue,`tunFd`: Int,`protector`: RustBuffer.ByValue,`mtuCallback`: RustBuffer.ByValue,`eventCallback`: RustBuffer.ByValue,`recordDir`: RustBuffer.ByValue,`canceller`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
 ): Int
 external fun uniffi_spora_ffi_fn_func_disconnect(`handle`: Int,uniffi_out_err: UniffiRustCallStatus, 
 ): Unit
@@ -964,10 +988,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if (lib.uniffi_spora_ffi_checksum_func_activity_levels() != 13763.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_spora_ffi_checksum_func_connect() != 23655.toShort()) {
+    if (lib.uniffi_spora_ffi_checksum_func_connect() != 55608.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_spora_ffi_checksum_func_connect_utun() != 34037.toShort()) {
+    if (lib.uniffi_spora_ffi_checksum_func_connect_utun() != 41101.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_spora_ffi_checksum_func_disconnect() != 23751.toShort()) {
@@ -1040,6 +1064,15 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_spora_ffi_checksum_func_write_crash() != 5714.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_spora_ffi_checksum_method_connectcanceller_cancel() != 10789.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_spora_ffi_checksum_method_connectcanceller_is_cancelled() != 27995.toShort()) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if (lib.uniffi_spora_ffi_checksum_constructor_connectcanceller_new() != 44189.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if (lib.uniffi_spora_ffi_checksum_method_eventcallback_on_event() != 43028.toShort()) {
@@ -1173,6 +1206,70 @@ public abstract class FfiConverterCallbackInterface<CallbackInterface: Any>: Ffi
     override fun write(value: CallbackInterface, buf: ByteBuffer) {
         buf.putLong(lower(value))
     }
+}
+/**
+ * The cleaner interface for Object finalization code to run.
+ * This is the entry point to any implementation that we're using.
+ *
+ * The cleaner registers objects and returns cleanables, so now we are
+ * defining a `UniffiCleaner` with a `UniffiClenaer.Cleanable` to abstract the
+ * different implmentations available at compile time.
+ *
+ * @suppress
+ */
+interface UniffiCleaner {
+    interface Cleanable {
+        fun clean()
+    }
+
+    fun register(value: Any, cleanUpTask: Runnable): UniffiCleaner.Cleanable
+
+    companion object
+}
+
+// The fallback Jna cleaner, which is available for both Android, and the JVM.
+private class UniffiJnaCleaner : UniffiCleaner {
+    private val cleaner = com.sun.jna.internal.Cleaner.getCleaner()
+
+    override fun register(value: Any, cleanUpTask: Runnable): UniffiCleaner.Cleanable =
+        UniffiJnaCleanable(cleaner.register(value, cleanUpTask))
+}
+
+private class UniffiJnaCleanable(
+    private val cleanable: com.sun.jna.internal.Cleaner.Cleanable,
+) : UniffiCleaner.Cleanable {
+    override fun clean() = cleanable.clean()
+}
+
+
+// We decide at uniffi binding generation time whether we were
+// using Android or not.
+// There are further runtime checks to chose the correct implementation
+// of the cleaner.
+
+
+private fun UniffiCleaner.Companion.create(): UniffiCleaner =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        AndroidSystemCleaner()
+    } else {
+        UniffiJnaCleaner()
+    }
+
+// The SystemCleaner, available from API Level 33.
+// Some API Level 33 OSes do not support using it, so we require API Level 34.
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+private class AndroidSystemCleaner : UniffiCleaner {
+    val cleaner = android.system.SystemCleaner.cleaner()
+
+    override fun register(value: Any, cleanUpTask: Runnable): UniffiCleaner.Cleanable =
+        AndroidSystemCleanable(cleaner.register(value, cleanUpTask))
+}
+
+@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+private class AndroidSystemCleanable(
+    private val cleanable: java.lang.ref.Cleaner.Cleanable,
+) : UniffiCleaner.Cleanable {
+    override fun clean() = cleanable.clean()
 }
 
 /**
@@ -1340,6 +1437,335 @@ public object FfiConverterByteArray: FfiConverterRustBuffer<ByteArray> {
     override fun write(value: ByteArray, buf: ByteBuffer) {
         buf.putInt(value.size)
         buf.put(value)
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+//
+/**
+ * Stops one [`connect`] or [`connect_utun`] call while it dials.
+ *
+ * Both block through the whole relay dial, which takes seconds when a
+ * relay address answers nothing. An app whose user stops during that time
+ * makes one of these, passes it to the call, and calls [`cancel`] from
+ * another thread: the dial stops where it is (its QUIC handshake closed,
+ * the share's secret never sent if it had not been yet, the record closed
+ * `never_connected`), and the call returns [`ConnectError::Cancelled`].
+ * A dial left to finish would still authenticate to the share, which
+ * serves one session at a time and takes the newest, so it would knock off
+ * whatever connection the user had made since.
+ *
+ * A cancel that comes once the call has returned a handle does nothing:
+ * that tunnel is the caller's to [`disconnect`], so a caller that stops
+ * while a connect is in flight cancels it AND still checks what the call
+ * returns. One canceller per call; once cancelled it stays cancelled.
+ *
+ * [`cancel`]: ConnectCanceller::cancel
+ */
+public interface ConnectCancellerInterface {
+    
+    /**
+     * Stop the dial of the call this was passed to, now or as soon as the
+     * call begins. Cheap, never blocks, callable from any thread, any
+     * number of times.
+     */
+    fun `cancel`()
+    
+    /**
+     * Whether [`cancel`](Self::cancel) was called.
+     */
+    fun `isCancelled`(): kotlin.Boolean
+    
+    companion object
+}
+
+/**
+ * Stops one [`connect`] or [`connect_utun`] call while it dials.
+ *
+ * Both block through the whole relay dial, which takes seconds when a
+ * relay address answers nothing. An app whose user stops during that time
+ * makes one of these, passes it to the call, and calls [`cancel`] from
+ * another thread: the dial stops where it is (its QUIC handshake closed,
+ * the share's secret never sent if it had not been yet, the record closed
+ * `never_connected`), and the call returns [`ConnectError::Cancelled`].
+ * A dial left to finish would still authenticate to the share, which
+ * serves one session at a time and takes the newest, so it would knock off
+ * whatever connection the user had made since.
+ *
+ * A cancel that comes once the call has returned a handle does nothing:
+ * that tunnel is the caller's to [`disconnect`], so a caller that stops
+ * while a connect is in flight cancels it AND still checks what the call
+ * returns. One canceller per call; once cancelled it stays cancelled.
+ *
+ * [`cancel`]: ConnectCanceller::cancel
+ */
+open class ConnectCanceller: Disposable, AutoCloseable, ConnectCancellerInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+    constructor() :
+        this(UniffiWithHandle, 
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_spora_ffi_fn_constructor_connectcanceller_new(
+    
+        _status)
+}
+    )
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_spora_ffi_fn_free_connectcanceller(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_spora_ffi_fn_clone_connectcanceller(handle, status)
+        }
+    }
+
+    
+    /**
+     * Stop the dial of the call this was passed to, now or as soon as the
+     * call begins. Cheap, never blocks, callable from any thread, any
+     * number of times.
+     */override fun `cancel`()
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_spora_ffi_fn_method_connectcanceller_cancel(
+        it,
+        _status)
+}
+    }
+    
+    
+
+    
+    /**
+     * Whether [`cancel`](Self::cancel) was called.
+     */override fun `isCancelled`(): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_spora_ffi_fn_method_connectcanceller_is_cancelled(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+
+    
+
+
+    
+    
+    /**
+     * @suppress
+     */
+    companion object
+    
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeConnectCanceller: FfiConverter<ConnectCanceller, Long> {
+    override fun lower(value: ConnectCanceller): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): ConnectCanceller {
+        return ConnectCanceller(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): ConnectCanceller {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: ConnectCanceller) = 8UL
+
+    override fun write(value: ConnectCanceller, buf: ByteBuffer) {
+        buf.putLong(lower(value))
     }
 }
 
@@ -1779,6 +2205,16 @@ sealed class ConnectException: kotlin.Exception() {
             get() = ""
     }
     
+    /**
+     * The call's [`ConnectCanceller`] was cancelled before the dial
+     * finished.
+     */
+    class Cancelled(
+        ) : ConnectException() {
+        override val message
+            get() = ""
+    }
+    
     class Generic(
         
         val v1: kotlin.String
@@ -1804,7 +2240,8 @@ public object FfiConverterTypeConnectError : FfiConverterRustBuffer<ConnectExcep
 
         return when(buf.getInt()) {
             1 -> ConnectException.InvalidUrl()
-            2 -> ConnectException.Generic(
+            2 -> ConnectException.Cancelled()
+            3 -> ConnectException.Generic(
                 FfiConverterString.read(buf),
                 )
             else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
@@ -1814,6 +2251,10 @@ public object FfiConverterTypeConnectError : FfiConverterRustBuffer<ConnectExcep
     override fun allocationSize(value: ConnectException): ULong {
         return when(value) {
             is ConnectException.InvalidUrl -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
+            is ConnectException.Cancelled -> (
                 // Add the size for the Int that specifies the variant plus the size needed for all fields
                 4UL
             )
@@ -1831,8 +2272,12 @@ public object FfiConverterTypeConnectError : FfiConverterRustBuffer<ConnectExcep
                 buf.putInt(1)
                 Unit
             }
-            is ConnectException.Generic -> {
+            is ConnectException.Cancelled -> {
                 buf.putInt(2)
+                Unit
+            }
+            is ConnectException.Generic -> {
+                buf.putInt(3)
                 FfiConverterString.write(value.v1, buf)
                 Unit
             }
@@ -3163,6 +3608,38 @@ public object FfiConverterOptionalByteArray: FfiConverterRustBuffer<kotlin.ByteA
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeConnectCanceller: FfiConverterRustBuffer<ConnectCanceller?> {
+    override fun read(buf: ByteBuffer): ConnectCanceller? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeConnectCanceller.read(buf)
+    }
+
+    override fun allocationSize(value: ConnectCanceller?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeConnectCanceller.allocationSize(value)
+        }
+    }
+
+    override fun write(value: ConnectCanceller?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeConnectCanceller.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeStateKey: FfiConverterRustBuffer<StateKey?> {
     override fun read(buf: ByteBuffer): StateKey? {
         if (buf.get().toInt() == 0) {
@@ -3443,15 +3920,23 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
          * Android can call `VpnService.protect()` to bypass VPN routing.
          * Use `disconnect` to tear down the tunnel.
          *
+         * `tun_fd` is Rust's from the moment this returns a handle: the tunnel
+         * closes it when it ends ([`disconnect`]). Until then it is only borrowed,
+         * and never read, written or closed: on any error, [`ConnectError::Cancelled`]
+         * included, it is still the caller's to close. So a caller must not close
+         * it while this call is in flight, nor keep owning it once a handle came
+         * back.
+         *
          * `record_dir` turns on the connection record for this run, as for
-         * [`share`].
+         * [`share`]. `canceller` stops the dial from another thread (see
+         * [`ConnectCanceller`]).
          */
-    @Throws(ConnectException::class) fun `connect`(`url`: kotlin.String, `tunFd`: kotlin.Int, `protector`: SocketProtectorCallback, `mtuCallback`: MtuCallback?, `recordDir`: kotlin.String? = null): kotlin.Int {
+    @Throws(ConnectException::class) fun `connect`(`url`: kotlin.String, `tunFd`: kotlin.Int, `protector`: SocketProtectorCallback, `mtuCallback`: MtuCallback?, `recordDir`: kotlin.String? = null, `canceller`: ConnectCanceller? = null): kotlin.Int {
             return FfiConverterInt.lift(
     uniffiRustCallWithError(ConnectException) { _status ->
     UniffiLib.uniffi_spora_ffi_fn_func_connect(
     
-        FfiConverterString.lower(`url`),FfiConverterInt.lower(`tunFd`),FfiConverterTypeSocketProtectorCallback.lower(`protector`),FfiConverterOptionalTypeMtuCallback.lower(`mtuCallback`),FfiConverterOptionalString.lower(`recordDir`),_status)
+        FfiConverterString.lower(`url`),FfiConverterInt.lower(`tunFd`),FfiConverterTypeSocketProtectorCallback.lower(`protector`),FfiConverterOptionalTypeMtuCallback.lower(`mtuCallback`),FfiConverterOptionalString.lower(`recordDir`),FfiConverterOptionalTypeConnectCanceller.lower(`canceller`),_status)
 }
     )
     }
@@ -3469,17 +3954,21 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
          * Blocks until the relay session is established, then spawns the tunnel loop
          * and returns a handle. The `tun_fd` ownership is transferred to Rust, which
          * closes it when the tunnel ends (the caller must hand over a `dup()` of the
-         * provider's utun fd and not use it afterward).
+         * provider's utun fd and not use it afterward). As with [`connect`], the
+         * transfer happens only when a handle comes back: on any error,
+         * [`ConnectError::Cancelled`] included, Rust has neither closed nor kept
+         * the descriptor, and the caller closes it.
          *
          * `record_dir` turns on the connection record for this run, as for
-         * [`share`].
+         * [`share`]. `canceller` stops the dial from another thread (see
+         * [`ConnectCanceller`]).
          */
-    @Throws(ConnectException::class) fun `connectUtun`(`url`: kotlin.String, `tunFd`: kotlin.Int, `protector`: SocketProtectorCallback?, `mtuCallback`: MtuCallback?, `eventCallback`: EventCallback?, `recordDir`: kotlin.String? = null): kotlin.Int {
+    @Throws(ConnectException::class) fun `connectUtun`(`url`: kotlin.String, `tunFd`: kotlin.Int, `protector`: SocketProtectorCallback?, `mtuCallback`: MtuCallback?, `eventCallback`: EventCallback?, `recordDir`: kotlin.String? = null, `canceller`: ConnectCanceller? = null): kotlin.Int {
             return FfiConverterInt.lift(
     uniffiRustCallWithError(ConnectException) { _status ->
     UniffiLib.uniffi_spora_ffi_fn_func_connect_utun(
     
-        FfiConverterString.lower(`url`),FfiConverterInt.lower(`tunFd`),FfiConverterOptionalTypeSocketProtectorCallback.lower(`protector`),FfiConverterOptionalTypeMtuCallback.lower(`mtuCallback`),FfiConverterOptionalTypeEventCallback.lower(`eventCallback`),FfiConverterOptionalString.lower(`recordDir`),_status)
+        FfiConverterString.lower(`url`),FfiConverterInt.lower(`tunFd`),FfiConverterOptionalTypeSocketProtectorCallback.lower(`protector`),FfiConverterOptionalTypeMtuCallback.lower(`mtuCallback`),FfiConverterOptionalTypeEventCallback.lower(`eventCallback`),FfiConverterOptionalString.lower(`recordDir`),FfiConverterOptionalTypeConnectCanceller.lower(`canceller`),_status)
 }
     )
     }

@@ -10,7 +10,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.net.VpnService
 import android.os.Build
-import android.os.ParcelFileDescriptor
 import android.os.PowerManager
 import android.system.Os
 import androidx.core.app.NotificationCompat
@@ -29,23 +28,19 @@ import kotlinx.coroutines.withContext
  * 1. Create TUN with no routes so STUN negotiation uses normal network
  * 2. After connect + socket protection, re-establish TUN with 0.0.0.0/0 route
  *    and use dup2 to swap the fd Rust is using
+ *
+ * Who owns the tunnel and its descriptor while connect() blocks, and what a
+ * stop does to a dial in flight: [ClientTunnel].
  */
 class ConnectVpnService : VpnService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private var vpnInterface: ParcelFileDescriptor? = null
-    private var tunnelHandle: Int? = null
-    private var tunFd: Int = -1
+    private val tunnel = ClientTunnel()
     @Volatile private var currentMtu: Int = DEFAULT_MTU
     @Volatile private var fullRoutesEstablished: Boolean = false
 
-    // Set by disconnect() while the connect coroutine is still blocked inside
-    // the FFI connect() call; the coroutine checks it to avoid reporting a
-    // user-initiated cancel as an error or resurrecting torn-down state.
-    @Volatile private var cancelRequested = false
-
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            val handle = tunnelHandle ?: return
+            val handle = tunnel.handle() ?: return
             try {
                 when (intent.action) {
                     Intent.ACTION_SCREEN_ON -> {
@@ -88,7 +83,9 @@ class ConnectVpnService : VpnService() {
         val currentState = ConnectState.uiState.value
         if (currentState.isConnecting || currentState.isConnected) return
 
-        cancelRequested = false
+        // The dial's cancel, for a stop that comes while connect() blocks.
+        val canceller = uniffi.spora_ffi.ConnectCanceller()
+        val attempt = tunnel.begin { canceller.cancel() }
         ConnectState.connecting(connectionId)
         startForeground(
             NOTIFICATION_ID,
@@ -100,6 +97,8 @@ class ConnectVpnService : VpnService() {
         )
 
         serviceScope.launch {
+            // Stopped before this coroutine ran: no interface to make.
+            if (attempt.stopped) return@launch
             try {
                 // Phase 1: Create TUN with no routes so STUN packets use normal network
                 val initialBuilder = Builder()
@@ -107,10 +106,9 @@ class ConnectVpnService : VpnService() {
                     .addAddress(TUN_ADDRESS, TUN_PREFIX_LENGTH)
                     .setMtu(DEFAULT_MTU)
 
-                vpnInterface = initialBuilder.establish()
+                val iface = initialBuilder.establish()
                     ?: throw IllegalStateException("Failed to establish VPN interface")
-
-                tunFd = vpnInterface!!.fd
+                val tunFd = iface.fd
 
                 // Phase 2: Connect (blocks during STUN). Rust calls back to protect sockets.
                 val protector = object : uniffi.spora_ffi.SocketProtectorCallback {
@@ -127,19 +125,30 @@ class ConnectVpnService : VpnService() {
                         }
                     }
                 }
-                val handle = uniffi.spora_ffi.connect(
-                    url,
-                    tunFd,
-                    protector,
-                    mtuCallback,
-                    recordDir = Diagnostics.recordDir(this@ConnectVpnService),
-                )
-                tunnelHandle = handle
-
-                if (cancelRequested) {
-                    // User disconnected while connect() was blocked; the tunnel
-                    // it just established must be torn down, not activated.
-                    closeTunnel()
+                val handle = try {
+                    uniffi.spora_ffi.connect(
+                        url,
+                        tunFd,
+                        protector,
+                        mtuCallback,
+                        recordDir = Diagnostics.recordDir(this@ConnectVpnService),
+                        canceller = canceller,
+                    )
+                } catch (t: Throwable) {
+                    // On every error, a cancel included, the core has left
+                    // the descriptor to us.
+                    try { iface.close() } catch (_: Exception) {}
+                    throw t
+                }
+                // The core owns the descriptor now and closes it on
+                // disconnect: let the interface object go without closing it
+                // (fdsan would also abort on the core's close otherwise).
+                iface.detachFd()
+                if (!tunnel.adopt(attempt, handle, tunFd)) {
+                    // Stopped as connect() returned: the tunnel it made must
+                    // be torn down, not activated.
+                    SporaLog.i(TAG, "connected after a stop; disconnecting")
+                    try { uniffi.spora_ffi.disconnect(handle) } catch (_: Exception) {}
                     return@launch
                 }
 
@@ -149,8 +158,9 @@ class ConnectVpnService : VpnService() {
                 rebuildTun(currentMtu)
                 fullRoutesEstablished = true
             } catch (t: Throwable) {
-                if (cancelRequested) {
-                    closeTunnel()
+                if (attempt.stopped) {
+                    // A stop came meanwhile (the dial cancelled, or a late
+                    // failure): it took whatever tunnel there was.
                     return@launch
                 }
                 SporaLog.e(TAG, "connect failed", t)
@@ -167,7 +177,8 @@ class ConnectVpnService : VpnService() {
                         id = ERROR_NOTIFICATION_ID,
                     )
                 } catch (_: Exception) {}
-                closeTunnel()
+                // Its tunnel, if it came up before the routes failed.
+                releaseTunnel(tunnel.end(attempt))
                 stopSelf()
                 return@launch
             }
@@ -179,8 +190,8 @@ class ConnectVpnService : VpnService() {
             // the teardown), and no screen broadcast is handled between
             // reading the screen state and applying it.
             withContext(Dispatchers.Main) {
-                if (cancelRequested) return@withContext
-                ConnectState.connected(tunnelHandle)
+                if (!tunnel.isCurrent(attempt)) return@withContext
+                ConnectState.connected(tunnel.handle())
 
                 // Toggle keepalive based on screen state
                 val filter = IntentFilter().apply {
@@ -196,7 +207,7 @@ class ConnectVpnService : VpnService() {
                 // left it.
                 try {
                     val screenOn = getSystemService(PowerManager::class.java)?.isInteractive != false
-                    tunnelHandle?.let { uniffi.spora_ffi.setKeepalive(it, if (screenOn) 20u else 0u) }
+                    tunnel.handle()?.let { uniffi.spora_ffi.setKeepalive(it, if (screenOn) 20u else 0u) }
                 } catch (_: Exception) {}
 
                 try {
@@ -221,6 +232,8 @@ class ConnectVpnService : VpnService() {
     }
 
     private fun rebuildTun(mtu: Int) {
+        // Never a full-route interface for a tunnel a stop already took.
+        if (tunnel.handle() == null) return
         val newInterface = Builder()
             .setSession("Spora VPN")
             .addAddress(TUN_ADDRESS, TUN_PREFIX_LENGTH)
@@ -235,13 +248,18 @@ class ConnectVpnService : VpnService() {
             .establish()
             ?: throw IllegalStateException("Failed to re-establish VPN interface")
 
-        Os.dup2(newInterface.fileDescriptor, tunFd)
-        newInterface.close()
-        SporaLog.d(TAG, "TUN re-established with MTU=$mtu")
+        try {
+            // Onto the descriptor the core reads, while it is still the
+            // core's open TUN: a stop that took the tunnel meanwhile leaves
+            // a number the core closes and the process may reuse.
+            val swapped = tunnel.withTunFd { fd -> Os.dup2(newInterface.fileDescriptor, fd) }
+            if (swapped) SporaLog.d(TAG, "TUN re-established with MTU=$mtu")
+        } finally {
+            newInterface.close()
+        }
     }
 
     private fun disconnect() {
-        cancelRequested = true
         try { unregisterReceiver(screenReceiver) } catch (_: Exception) {}
         ConnectState.disconnected()
         val handle = takeTunnel()
@@ -253,34 +271,25 @@ class ConnectVpnService : VpnService() {
         stopSelf()
     }
 
-    /** Snapshots and clears the tunnel fields; safe to call from any thread. */
-    @Synchronized
-    private fun takeTunnel(): Pair<Int?, ParcelFileDescriptor?> {
-        val taken = tunnelHandle to vpnInterface
-        tunnelHandle = null
-        vpnInterface = null
-        tunFd = -1
+    /**
+     * Stops the tunnel: a dial in flight is cancelled (its coroutine closes
+     * the descriptor it still owns), and the running tunnel's handle, if any,
+     * is handed back for [releaseTunnel]. Safe from any thread.
+     */
+    private fun takeTunnel(): Int? {
+        val taken = tunnel.stop()
         fullRoutesEstablished = false
         currentMtu = DEFAULT_MTU
         return taken
     }
 
-    /** Blocking Rust teardown — never call on the main thread. */
-    private fun releaseTunnel(taken: Pair<Int?, ParcelFileDescriptor?>) {
-        val (handle, iface) = taken
-        if (handle != null) {
-            // Release ParcelFileDescriptor ownership of the TUN fd
-            // so Rust's disconnect() can close it without fdsan aborting
-            try { iface?.detachFd() } catch (_: Exception) {}
-            try { uniffi.spora_ffi.disconnect(handle) } catch (_: Exception) {}
-        } else {
-            // No tunnel handle means Rust never got the fd — close normally
-            try { iface?.close() } catch (_: Exception) {}
-        }
-    }
-
-    private fun closeTunnel() {
-        releaseTunnel(takeTunnel())
+    /**
+     * Blocking Rust teardown — never call on the main thread. The core
+     * closes the tunnel's descriptor, which only it owns.
+     */
+    private fun releaseTunnel(handle: Int?) {
+        if (handle == null) return
+        try { uniffi.spora_ffi.disconnect(handle) } catch (_: Exception) {}
     }
 
     private fun notify(notification: Notification, id: Int = NOTIFICATION_ID) {
