@@ -107,6 +107,18 @@
     <string name="telemetry_required_keep">ПАКІНУЦЬ УКЛЮЧАНАЙ</string>
     <string name="telemetry_required_contact">НАПІСАЦЬ У ПАДТРЫМКУ</string>
 
+    <!-- The system ended Spora while it shared or connected (OsKills): shown
+         at the next run. %1$s is the date and time it happened -->
+    <string name="os_kill_header">СПЫНЕНА ТЭЛЕФОНАМ</string>
+    <string name="os_kill_title_share">Раздача спынена</string>
+    <string name="os_kill_title_use">Падключэнне закрыта</string>
+    <string name="os_kill_message_share">%1$s тэлефон закрыў Spora падчас раздачы інтэрнэту. Некаторыя тэлефоны закрываюць праграмы, якія працуюць пры выключаным экране, каб зберагчы батарэю або памяць.</string>
+    <string name="os_kill_message_use">%1$s тэлефон закрыў Spora, пакуль вы былі падключаныя. Некаторыя тэлефоны закрываюць праграмы, якія працуюць пры выключаным экране, каб зберагчы батарэю або памяць.</string>
+    <string name="os_kill_advice">Каб Spora працягвала працаваць, зніміце для яе абмежаванні батарэі: у наладах праграмы Spora адкрыйце «Батарэя» і выберыце «Без абмежаванняў».</string>
+    <string name="os_kill_advice_xiaomi">Каб Spora працягвала працаваць, замацуйце яе ў нядаўніх праграмах: адкрыйце нядаўнія праграмы, націсніце і ўтрымлівайце Spora і націсніце на замок.</string>
+    <string name="os_kill_open_app_settings">АДКРЫЦЬ НАЛАДЫ ПРАГРАМЫ</string>
+    <string name="os_kill_got_it">ЗРАЗУМЕЛА</string>
+
     <!-- Settings -->
     <string name="settings_button_content_desc">Налады</string>
     <string name="settings_title">НАЛАДЫ</string>

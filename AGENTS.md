@@ -173,6 +173,24 @@ proprietary SDK blocked F-Droid publication).
   message goes without it and the modal says so. The hand-off screen can
   open the chooser again (same text, same report) for a user who backed out
   of it.
+- Killed by the system (`OsKills.kt`, Android 11+): nothing restarts a
+  share or a connection whose process died (`START_NOT_STICKY`, and the
+  share blob is only in the start intent), and phone makers' power managers
+  kill them (MIUI's `ProcessPowerCleaner` kills a foreground-service sharer
+  over 2% CPU in an hour with the screen off). The running process keeps
+  `setProcessStateSummary` at `k1` plus `s` (a share runs or starts) and `c`
+  (connected or connecting); at the next start `App.onCreate` reads
+  `getHistoricalProcessExitReasons`, and the newest exit of the main process
+  that carried one of them, that the system caused (LOW_MEMORY, SIGNALED,
+  EXCESSIVE_RESOURCE_USAGE, OTHER, FREEZER; not the user's force stop, a
+  crash, an update or a reboot's UNKNOWN) and that the user was not told of
+  (`os_kills` prefs) is logged with the system's description and shown by
+  `MainScreen` (`ui/OsKillNotice.kt`): when, and the setting to change. On
+  Xiaomi that is locking Spora in the recent apps (MIUI 14's
+  `ProcessManagerService.isInWhiteList` spares locked apps from that kill
+  and reads no battery setting); elsewhere the app's settings page. A
+  cleaner that force-stops reports USER_REQUESTED, like the user, and is
+  not told apart.
 - FFI calls that may touch files or the network (`initLogging`,
   `initService`, `refreshRelays`, `makeShare`, `startShare`,
   `setTelemetryEnabled`, `acknowledgeTelemetryNotice`, `exportBugReport`)
@@ -219,6 +237,7 @@ What keeps a release reproducible:
 - `app/src/main/java/to/spora/android/SharedConnectionStore.kt` / `SecurePrefs.kt` - saved shares (blobs) in encrypted prefs, and the one lock every encrypted store opens under
 - `app/src/main/java/to/spora/android/UnderlyingNetwork.kt` - reports the non-VPN network underneath to the core
 - `app/src/main/java/to/spora/android/BugReport.kt` - bug-report export and share-sheet hand-off
+- `app/src/main/java/to/spora/android/OsKills.kt` / `ui/OsKillNotice.kt` - a share or connection the system killed: detected at the next start, told to the user once
 - `app/src/main/java/to/spora/android/ui/FeedbackModal.kt` - feedback (with report)
 - `app/src/main/java/to/spora/android/ui/SettingsScreen.kt` - settings: the list of sections and their page stack
 - `app/src/main/java/to/spora/android/ui/RelaySettingsScreen.kt` / `ui/TelemetrySettingsScreen.kt` - the sections: the relays new links are made with, and the upload switch

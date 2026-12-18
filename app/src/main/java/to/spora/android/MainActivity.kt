@@ -46,6 +46,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -59,6 +60,7 @@ import kotlinx.coroutines.launch
 import to.spora.android.ui.DotState
 import to.spora.android.ui.FeedbackModalContent
 import to.spora.android.ui.ModalOverlay
+import to.spora.android.ui.OsKillNoticeContent
 import to.spora.android.ui.SettingsPage
 import to.spora.android.ui.SettingsPages
 import to.spora.android.ui.SettingsStackSaver
@@ -260,6 +262,19 @@ fun MainScreen(
                 showFeedbackModal = true
             },
         )
+    }
+
+    // The system ended the last run while it shared or connected. Waits for
+    // the other modals: never two stacked
+    val osKill by OsKills.pending.collectAsState()
+    val context = LocalContext.current
+    ModalOverlay(
+        visible = osKill != null && !showRequiredNotice && !showFeedbackModal,
+        onDismiss = { OsKills.acknowledge(context) },
+    ) {
+        osKill?.let { kill ->
+            OsKillNoticeContent(kill = kill, onDismiss = { OsKills.acknowledge(context) })
+        }
     }
 }
 

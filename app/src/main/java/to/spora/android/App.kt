@@ -23,6 +23,9 @@ class App : Application() {
         // find the network already reported when its record opens. Its lines
         // wait in SporaLog until the log file is open.
         UnderlyingNetworkReporter(this).start()
+        // Whether the system ended the previous process while it shared or
+        // connected, and what this one carries in case it does
+        OsKills.start(this, appScope)
     }
 
     // A Kotlin crash is written next to the diagnostic log (the core picks it

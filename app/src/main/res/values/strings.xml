@@ -110,6 +110,18 @@
     <string name="telemetry_required_keep">KEEP ENABLED</string>
     <string name="telemetry_required_contact">CONTACT SUPPORT</string>
 
+    <!-- The system ended Spora while it shared or connected (OsKills): shown
+         at the next run. %1$s is the date and time it happened -->
+    <string name="os_kill_header">STOPPED BY YOUR PHONE</string>
+    <string name="os_kill_title_share">Sharing was stopped</string>
+    <string name="os_kill_title_use">Your connection was closed</string>
+    <string name="os_kill_message_share">On %1$s your phone closed Spora while it was sharing your internet. Some phones close apps that keep working with the screen off, to save battery or memory.</string>
+    <string name="os_kill_message_use">On %1$s your phone closed Spora while you were connected. Some phones close apps that keep working with the screen off, to save battery or memory.</string>
+    <string name="os_kill_advice">To keep Spora running, let it use the battery without restrictions: in Spora\'s app settings, open Battery and choose Unrestricted (on some phones, No restrictions).</string>
+    <string name="os_kill_advice_xiaomi">To keep Spora running, lock it in your recent apps: open the recent apps, press and hold Spora, and tap the lock.</string>
+    <string name="os_kill_open_app_settings">OPEN APP SETTINGS</string>
+    <string name="os_kill_got_it">GOT IT</string>
+
     <!-- Settings: the list of sections, then Relays (the relays new links are made with) -->
     <string name="settings_button_content_desc">Settings</string>
     <string name="settings_title">SETTINGS</string>
