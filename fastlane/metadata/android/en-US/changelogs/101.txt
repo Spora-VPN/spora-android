@@ -1,0 +1,4 @@
+• Sharing uses about a quarter less CPU, and so less battery, for the traffic it passes on.
+• If the system stops a share or a connection in the background, the app tells you the next time you open it, and which setting to change.
+• Connecting no longer waits long on a relay address that doesn't answer, and a slow share is no longer given up on.
+• Stopping a connection while it is still connecting now stops it at once.
