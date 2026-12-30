@@ -171,6 +171,8 @@
     <!-- Errors (user-facing categories, see UserError.kt) -->
     <string name="error_invalid_url">Гэта не падобна на спасылку Spora.</string>
     <string name="error_connect_failed">Не ўдалося падключыцца. Праверце інтэрнэт-злучэнне і паспрабуйце яшчэ раз.</string>
+    <string name="error_app_outdated">Для гэтай спасылкі патрэбна навейшая версія Spora. Абнавіце праграму і паспрабуйце яшчэ раз.</string>
+    <string name="error_sharer_outdated">На прыладзе, якая дзеліцца гэтым падключэннем, старая версія Spora. Папрасіце таго, хто прыслаў спасылку, абнавіць там Spora.</string>
     <string name="error_share_failed">Не ўдалося пачаць раздачу. Праверце інтэрнэт-злучэнне і паспрабуйце яшчэ раз.</string>
     <string name="error_share_unavailable">Раздача зараз недаступная. Перазапусціце праграму і паспрабуйце яшчэ раз.</string>
     <string name="error_share_link_lost">Гэтая спасылка больш не працуе: даныя Spora на гэтым тэлефоне былі скінутыя. Стварыце новую спасылку і адпраўце яе зноў.</string>

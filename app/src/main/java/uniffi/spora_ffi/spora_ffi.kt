@@ -2215,6 +2215,28 @@ sealed class ConnectException: kotlin.Exception() {
             get() = ""
     }
     
+    /**
+     * The link was made by a newer Spora than this one (a link version it
+     * does not read, or one that asks for a later protocol generation):
+     * the link is fine, this app needs an update.
+     */
+    class AppOutdated(
+        ) : ConnectException() {
+        override val message
+            get() = ""
+    }
+    
+    /**
+     * The sharer answered and runs an older Spora than the link lets it:
+     * the app on the sharing device needs an update, and trying again
+     * does not help until it has one.
+     */
+    class SharerOutdated(
+        ) : ConnectException() {
+        override val message
+            get() = ""
+    }
+    
     class Generic(
         
         val v1: kotlin.String
@@ -2241,7 +2263,9 @@ public object FfiConverterTypeConnectError : FfiConverterRustBuffer<ConnectExcep
         return when(buf.getInt()) {
             1 -> ConnectException.InvalidUrl()
             2 -> ConnectException.Cancelled()
-            3 -> ConnectException.Generic(
+            3 -> ConnectException.AppOutdated()
+            4 -> ConnectException.SharerOutdated()
+            5 -> ConnectException.Generic(
                 FfiConverterString.read(buf),
                 )
             else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
@@ -2255,6 +2279,14 @@ public object FfiConverterTypeConnectError : FfiConverterRustBuffer<ConnectExcep
                 4UL
             )
             is ConnectException.Cancelled -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
+            is ConnectException.AppOutdated -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
+            is ConnectException.SharerOutdated -> (
                 // Add the size for the Int that specifies the variant plus the size needed for all fields
                 4UL
             )
@@ -2276,8 +2308,16 @@ public object FfiConverterTypeConnectError : FfiConverterRustBuffer<ConnectExcep
                 buf.putInt(2)
                 Unit
             }
-            is ConnectException.Generic -> {
+            is ConnectException.AppOutdated -> {
                 buf.putInt(3)
+                Unit
+            }
+            is ConnectException.SharerOutdated -> {
+                buf.putInt(4)
+                Unit
+            }
+            is ConnectException.Generic -> {
+                buf.putInt(5)
                 FfiConverterString.write(value.v1, buf)
                 Unit
             }

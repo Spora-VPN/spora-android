@@ -12,6 +12,13 @@ import uniffi.spora_ffi.ShareException
 enum class UserError(@StringRes val messageRes: Int) {
     INVALID_URL(R.string.error_invalid_url),
     CONNECT_FAILED(R.string.error_connect_failed),
+    /** The link asks for a newer Spora than this one: this app needs an update. */
+    APP_OUTDATED(R.string.error_app_outdated),
+    /**
+     * The sharer answered and runs an older Spora than the link lets it:
+     * the app on the sharing device needs an update, trying again does not help.
+     */
+    SHARER_OUTDATED(R.string.error_sharer_outdated),
     SHARE_FAILED(R.string.error_share_failed),
     /** The service that holds the device identity is not up. */
     SHARE_UNAVAILABLE(R.string.error_share_unavailable),
@@ -33,6 +40,8 @@ enum class UserError(@StringRes val messageRes: Int) {
 
 fun Throwable.toUserError(): UserError = when (this) {
     is ConnectException.InvalidUrl -> UserError.INVALID_URL
+    is ConnectException.AppOutdated -> UserError.APP_OUTDATED
+    is ConnectException.SharerOutdated -> UserError.SHARER_OUTDATED
     is ConnectException -> UserError.CONNECT_FAILED
     is ShareException.IdentityMismatch -> UserError.SHARE_LINK_LOST
     is ShareException.NotInitialized -> UserError.SHARE_UNAVAILABLE

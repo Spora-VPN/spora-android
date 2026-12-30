@@ -175,6 +175,8 @@
     <!-- Errors (user-facing categories, see UserError.kt) -->
     <string name="error_invalid_url">This doesn\'t look like a Spora link.</string>
     <string name="error_connect_failed">Couldn\'t connect. Check your internet connection and try again.</string>
+    <string name="error_app_outdated">This link needs a newer version of Spora. Update the app and try again.</string>
+    <string name="error_sharer_outdated">The device that shares this connection has an older version of Spora. Ask whoever sent you the link to update Spora there.</string>
     <string name="error_share_failed">Couldn\'t start sharing. Check your internet connection and try again.</string>
     <string name="error_share_unavailable">Sharing isn\'t available right now. Restart the app and try again.</string>
     <string name="error_share_link_lost">This link no longer works: Spora\'s data on this phone was reset. Make a new link and send it again.</string>
