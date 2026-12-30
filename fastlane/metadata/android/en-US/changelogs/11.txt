@@ -1,0 +1,4 @@
+• Stronger encryption: connections now use a post-quantum hybrid key exchange (X25519 with ML-KEM-768).
+• Update the device that shares first: the updated app connects only to a share on this version or later. An updated share still serves older apps on links made before.
+• Links made with this version are longer, and older versions cannot open them.
+• When a link or the sharing device needs a newer Spora, the app says which one to update.
