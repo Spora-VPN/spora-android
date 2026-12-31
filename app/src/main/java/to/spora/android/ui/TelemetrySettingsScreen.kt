@@ -39,6 +39,7 @@ import to.spora.android.ui.theme.BorderHairline
 import to.spora.android.ui.theme.SurfaceCard
 import to.spora.android.ui.theme.TextMuted
 import to.spora.android.ui.theme.TextPrimary
+import to.spora.android.ui.theme.ltrData
 
 // The uploader works on its own thread; while the page is open its status
 // (last upload, device id once registered) is re-read at this pace.
@@ -145,6 +146,7 @@ fun TelemetrySettingsContent(
             DataField(
                 label = stringResource(R.string.diagnostics_device_id_label),
                 value = id,
+                ltr = true,
                 helper = stringResource(R.string.diagnostics_device_id_hint),
             )
         }
@@ -213,12 +215,13 @@ fun TelemetryRequiredContent(
 }
 
 // A mono data value (selectable, e.g. to paste into a support mail) under a
-// micro-label.
+// micro-label. `ltr`: an id or an address, not words.
 @Composable
 internal fun DataField(
     label: String,
     value: String,
     helper: String? = null,
+    ltr: Boolean = false,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
@@ -229,7 +232,7 @@ internal fun DataField(
         SelectionContainer {
             Text(
                 text = value,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelLarge.let { if (ltr) it.ltrData() else it },
                 color = TextPrimary,
                 modifier = Modifier.padding(top = 6.dp),
             )

@@ -5,6 +5,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import to.spora.android.R
 
@@ -21,6 +23,26 @@ val PlexSans = FontFamily(
 val PlexMono = FontFamily(
     Font(R.font.ibm_plex_mono_regular, FontWeight.Normal),
     Font(R.font.ibm_plex_mono_medium, FontWeight.Medium),
+)
+
+// IBM Plex Sans Arabic (Latin included): the UI's typeface in Arabic. Files of
+// their own rather than res/font-ar under the Latin names: Compose caches a
+// font by its resource id for the process's life, so after a change of
+// language the old typeface would stay.
+val PlexSansArabic = FontFamily(
+    Font(R.font.ibm_plex_sans_arabic_regular, FontWeight.Normal),
+    Font(R.font.ibm_plex_sans_arabic_medium, FontWeight.Medium),
+    Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
+)
+
+// role: wordmark — SPORA is always typeset, never drawn, and Latin in every
+// language
+val Wordmark = TextStyle(
+    fontFamily = PlexSans,
+    fontWeight = FontWeight.Bold,
+    fontSize = 13.sp,
+    lineHeight = 13.sp,
+    letterSpacing = 2.4.sp,
 )
 
 // Role mapping (design token → M3 slot). Micro-labels and statuses are mono
@@ -57,14 +79,8 @@ val Typography = Typography(
         fontSize = 21.sp,
         lineHeight = 27.sp,
     ),
-    // role: wordmark — SPORA is always typeset, never drawn
-    titleMedium = TextStyle(
-        fontFamily = PlexSans,
-        fontWeight = FontWeight.Bold,
-        fontSize = 13.sp,
-        lineHeight = 13.sp,
-        letterSpacing = 2.4.sp,
-    ),
+    // role: page title — set like the wordmark
+    titleMedium = Wordmark,
     // role: button label
     titleSmall = TextStyle(
         fontFamily = PlexSans,
@@ -111,3 +127,35 @@ val Typography = Typography(
         lineHeight = 15.sp,
     ),
 )
+
+// Arabic: joined letters, so no letter-spacing (it breaks the joins) and no
+// mono (Plex Mono has no Arabic); no capitals to carry the small labels, so
+// they are set larger, and the letters reach further above and below the line.
+private fun TextStyle.arabic(fontSize: TextUnit, lineHeight: TextUnit) = copy(
+    fontFamily = PlexSansArabic,
+    fontWeight = if (fontWeight == FontWeight.Bold) FontWeight.SemiBold else fontWeight,
+    fontSize = fontSize,
+    lineHeight = lineHeight,
+    letterSpacing = 0.sp,
+)
+
+val ArabicTypography = Typography(
+    displayLarge = Typography.displayLarge.arabic(32.sp, 44.sp),
+    displayMedium = Typography.displayMedium.arabic(17.sp, 25.sp),
+    headlineLarge = Typography.headlineLarge.arabic(26.sp, 38.sp),
+    headlineMedium = Typography.headlineMedium.arabic(20.sp, 30.sp),
+    titleMedium = Typography.titleMedium.arabic(16.sp, 24.sp),
+    titleSmall = Typography.titleSmall.arabic(15.sp, 22.sp),
+    bodyLarge = Typography.bodyLarge.arabic(14.sp, 23.sp),
+    bodyMedium = Typography.bodyMedium.arabic(12.5.sp, 20.sp),
+    labelSmall = Typography.labelSmall.arabic(12.sp, 18.sp),
+    labelMedium = Typography.labelMedium.arabic(11.5.sp, 17.sp),
+    labelLarge = Typography.labelLarge.arabic(12.sp, 18.sp),
+)
+
+/**
+ * For links, addresses, tokens and ids: mono and left to right in every
+ * language, so that their punctuation stays where it belongs.
+ */
+fun TextStyle.ltrData(): TextStyle =
+    copy(fontFamily = PlexMono, letterSpacing = 0.sp, textDirection = TextDirection.Ltr)

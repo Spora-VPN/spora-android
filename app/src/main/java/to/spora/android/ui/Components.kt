@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -81,8 +82,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -104,6 +107,7 @@ import to.spora.android.ui.theme.EaseStandard
 import to.spora.android.ui.theme.Ember050
 import to.spora.android.ui.theme.Ember900
 import to.spora.android.ui.theme.Ink900
+import to.spora.android.ui.theme.LocalArabicScript
 import to.spora.android.ui.theme.OnActionSubtitle
 import to.spora.android.ui.theme.PressScale
 import to.spora.android.ui.theme.Sage100
@@ -114,6 +118,7 @@ import to.spora.android.ui.theme.SurfaceCard
 import to.spora.android.ui.theme.TextMuted
 import to.spora.android.ui.theme.TextOnDark
 import to.spora.android.ui.theme.TextPrimary
+import to.spora.android.ui.theme.ltrData
 
 // Shape-coded status marker — states stay legible without color:
 // ● filled circle = active · ○ ring = pending · ◆ diamond = error
@@ -484,7 +489,9 @@ fun CancelButton(
 }
 
 // Underline-only input (brand invariant §3.1): mono micro-label, 21sp text,
-// ink underline that turns rust when `error` is set.
+// ink underline that turns rust when `error` is set. The text sits at the
+// layout's leading edge and runs as its own first letter says; `ltr` (links,
+// addresses, tokens) runs left to right whatever it starts with.
 @Composable
 fun InputField(
     value: String,
@@ -497,9 +504,16 @@ fun InputField(
     focusRequester: FocusRequester? = null,
     singleLine: Boolean = true,
     minLines: Int = 1,
+    ltr: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
 ) {
+    val style = MaterialTheme.typography.headlineMedium.copy(
+        textDirection = if (ltr) TextDirection.Ltr else TextDirection.Content,
+        // Not Start, which follows the text's direction, not the layout's
+        textAlign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right
+        else TextAlign.Left,
+    )
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = label,
@@ -511,7 +525,7 @@ fun InputField(
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
-            textStyle = MaterialTheme.typography.headlineMedium.copy(color = TextPrimary),
+            textStyle = style.copy(color = TextPrimary),
             singleLine = singleLine,
             minLines = minLines,
             keyboardOptions = keyboardOptions,
@@ -538,8 +552,9 @@ fun InputField(
                     if (value.isEmpty()) {
                         Text(
                             text = placeholder,
-                            style = MaterialTheme.typography.headlineMedium,
+                            style = style,
                             color = TextMuted.copy(alpha = 0.5f),
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                     innerTextField()
@@ -607,10 +622,10 @@ fun SporaActionCard(
         Column {
             Text(
                 text = eyebrow,
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 10.sp,
-                    letterSpacing = 1.6.sp,
-                ),
+                style = MaterialTheme.typography.labelSmall.let {
+                    if (LocalArabicScript.current) it
+                    else it.copy(fontSize = 10.sp, letterSpacing = 1.6.sp)
+                },
                 color = Ember900,
             )
             Text(
@@ -631,7 +646,10 @@ fun SporaActionCard(
         ) {
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.5.sp),
+                style = MaterialTheme.typography.bodyMedium.let {
+                    if (LocalArabicScript.current) it.copy(fontSize = 13.5.sp)
+                    else it.copy(fontSize = 12.5.sp)
+                },
                 color = OnActionSubtitle,
                 modifier = Modifier.fillMaxWidth(0.7f),
             )
@@ -649,14 +667,16 @@ fun SporaActionCard(
                         modifier = Modifier.size(20.dp),
                     )
                 } else {
-                    // The signature −45° circle-arrow
+                    // The signature −45° circle-arrow, up and forward: the
+                    // icon mirrors itself, its turn has to follow
+                    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
                     Icon(
                         imageVector = SporaIcons.ArrowRight,
                         contentDescription = null,
                         tint = Ember050,
                         modifier = Modifier
                             .size(18.dp)
-                            .rotate(-45f),
+                            .rotate(if (rtl) 45f else -45f),
                     )
                 }
             }
@@ -786,10 +806,14 @@ fun ConnectionCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            // The small icon buttons bring their own margin, the toggle has none
+            val beforeToggle = if (onShareAgain == null && onDelete == null) 8.dp else 0.dp
+            Column(modifier = Modifier.weight(1f).padding(end = beforeToggle)) {
                 Text(
                     text = name,
-                    style = MaterialTheme.typography.displayMedium,
+                    // A name runs in its own direction, not the UI's
+                    style = MaterialTheme.typography.displayMedium
+                        .copy(textDirection = TextDirection.Content),
                     color = TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -797,7 +821,7 @@ fun ConnectionCard(
                 if (url != null) {
                     Text(
                         text = url,
-                        style = MaterialTheme.typography.labelLarge,
+                        style = MaterialTheme.typography.labelLarge.ltrData(),
                         color = TextMuted,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

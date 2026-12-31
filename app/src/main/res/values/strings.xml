@@ -29,6 +29,9 @@
     <string name="header_status_offline">OFFLINE</string>
     <string name="header_logo_content_desc">Spora logo</string>
 
+    <!-- Between names in the status line -->
+    <string name="list_separator">", "</string>
+
     <!-- Tabs -->
     <string name="tab_share">SHARE</string>
     <string name="tab_use">CONNECT</string>

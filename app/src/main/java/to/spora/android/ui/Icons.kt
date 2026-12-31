@@ -14,6 +14,9 @@ import androidx.compose.ui.unit.dp
 private fun strokeIcon(
     name: String,
     strokeWidth: Float = 1.8f,
+    // Mirrored where the layout runs right to left: what points forward or
+    // back, or leans to a side. Never the up and down of share and use.
+    autoMirror: Boolean = false,
     content: PathBuilder.() -> Unit,
 ): ImageVector =
     ImageVector.Builder(
@@ -22,6 +25,7 @@ private fun strokeIcon(
         defaultHeight = 24.dp,
         viewportWidth = 24f,
         viewportHeight = 24f,
+        autoMirror = autoMirror,
     ).apply {
         path(
             fill = null,
@@ -35,7 +39,7 @@ private fun strokeIcon(
 object SporaIcons {
     // → (rotated −45° where the design asks for the circle-arrow)
     val ArrowRight: ImageVector by lazy {
-        strokeIcon("ArrowRight", strokeWidth = 2f) {
+        strokeIcon("ArrowRight", strokeWidth = 2f, autoMirror = true) {
             moveTo(5f, 12f)
             horizontalLineToRelative(14f)
             moveTo(12f, 5f)
@@ -46,7 +50,7 @@ object SporaIcons {
 
     // ← back out of a page
     val ArrowLeft: ImageVector by lazy {
-        strokeIcon("ArrowLeft", strokeWidth = 2f) {
+        strokeIcon("ArrowLeft", strokeWidth = 2f, autoMirror = true) {
             moveTo(19f, 12f)
             horizontalLineTo(5f)
             moveTo(12f, 5f)
@@ -117,7 +121,7 @@ object SporaIcons {
 
     // Speech bubble — feedback
     val Feedback: ImageVector by lazy {
-        strokeIcon("Feedback") {
+        strokeIcon("Feedback", autoMirror = true) {
             moveTo(20f, 6.5f)
             verticalLineToRelative(7f)
             arcToRelative(2.5f, 2.5f, 0f, false, true, -2.5f, 2.5f)
@@ -166,7 +170,7 @@ object SporaIcons {
 
     // › — into a page
     val ChevronRight: ImageVector by lazy {
-        strokeIcon("ChevronRight", strokeWidth = 2f) {
+        strokeIcon("ChevronRight", strokeWidth = 2f, autoMirror = true) {
             moveTo(9.5f, 6f)
             lineTo(15.5f, 12f)
             lineTo(9.5f, 18f)

@@ -5,7 +5,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.unit.dp
+import to.spora.android.R
 
 private val SporaColorScheme = lightColorScheme(
     primary = ColorPrimary,
@@ -39,14 +43,20 @@ private val SporaShapes = Shapes(
     extraLarge = RoundedCornerShape(20.dp),
 )
 
+/** Whether the UI is in the Arabic script: for the few styles tuned in place. */
+val LocalArabicScript = staticCompositionLocalOf { false }
+
 @Composable
 fun SporaTheme(
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = SporaColorScheme,
-        typography = Typography,
-        shapes = SporaShapes,
-        content = content,
-    )
+    val arabicScript = booleanResource(R.bool.arabic_script)
+    CompositionLocalProvider(LocalArabicScript provides arabicScript) {
+        MaterialTheme(
+            colorScheme = SporaColorScheme,
+            typography = if (arabicScript) ArabicTypography else Typography,
+            shapes = SporaShapes,
+            content = content,
+        )
+    }
 }

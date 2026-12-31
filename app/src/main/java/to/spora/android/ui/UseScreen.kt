@@ -320,6 +320,7 @@ private fun UseModalContent(
                 stringResource(R.string.error_invalid_url)
             } else null,
             focusRequester = focusRequester,
+            ltr = true,
             // A URL keyboard without autocorrect, so pasted/typed links
             // don't get silently mangled
             keyboardOptions = KeyboardOptions(

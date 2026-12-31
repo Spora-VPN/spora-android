@@ -218,7 +218,7 @@ class ConnectVpnService : VpnService() {
                     notify(
                         buildNotification(
                             contentText = if (label != null) {
-                                getString(R.string.notif_vpn_connected_name, label)
+                                getString(R.string.notif_vpn_connected_name, label.isolated())
                             } else {
                                 getString(R.string.notif_vpn_connected)
                             },

@@ -59,6 +59,7 @@ import to.spora.android.ui.theme.BorderStrong
 import to.spora.android.ui.theme.SurfaceCard
 import to.spora.android.ui.theme.TextMuted
 import to.spora.android.ui.theme.TextPrimary
+import to.spora.android.ui.theme.ltrData
 import uniffi.spora_ffi.RelayAccessStatus
 
 // The service renews relay access on its own thread; while the page is open
@@ -314,7 +315,7 @@ private fun OwnRelayCard(
         ) {
             Text(
                 text = relay.endpoint,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelLarge.ltrData(),
                 color = TextPrimary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -421,6 +422,7 @@ private fun RelayEditContent(
             helper = stringResource(R.string.settings_relay_address_helper),
             error = if (tried && error != null) stringResource(error.messageRes()) else null,
             focusRequester = focusRequester,
+            ltr = true,
             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
         )
 
@@ -431,6 +433,8 @@ private fun RelayEditContent(
             label = stringResource(R.string.settings_relay_token_label),
             placeholder = stringResource(R.string.settings_relay_token_placeholder),
             helper = stringResource(R.string.settings_relay_token_helper),
+            // Its placeholder is a sentence, a token itself is not
+            ltr = token.isNotEmpty(),
             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password),
         )
 

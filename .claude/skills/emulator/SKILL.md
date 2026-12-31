@@ -41,7 +41,7 @@ Settings (header's sliders icon) is a list: Relays and Telemetry, each a page (b
 
 ```bash
 scripts/emu.sh dark on|off          # system dark mode
-scripts/emu.sh locale ru            # per-app locale (ru, be, en); needs API 33+
+scripts/emu.sh locale ru            # per-app locale (ru, be, es, ar, en; ar is right to left); needs API 33+
 scripts/emu.sh fontscale 1.3        # back to 1.0 when done
 scripts/emu.sh rotate 1             # 0=portrait 1=landscape; back to 0 when done
 scripts/emu.sh kill                 # process death (state singletons reset)

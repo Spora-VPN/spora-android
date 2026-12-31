@@ -212,7 +212,7 @@ What keeps a release reproducible:
 - Releases are built from a clean tree at the tagged commit, as a clean Gradle build (`release.sh` runs `clean` first: an incremental Kotlin/Compose compile emitted different dex than F-Droid's from-scratch one), with JDK 21 (F-Droid's build server runs Debian trixie's OpenJDK 21), and signed by Gradle's signingConfig. Do not re-sign with `apksigner` from build-tools 35+: its padding breaks F-Droid's signature copy.
 - `dependenciesInfo` is off (no Google-encrypted block in the signing block); `abiFilters` keeps JNA's dead ABIs out of the universal APK.
 - All of a build's APKs share one dex, and `BuildConfig.VERSION_CODE` in it is the universal APK's (× 10 + 0) in every APK, ours and F-Droid's alike, only because every build, `-PsporaAbi` ones included, makes a universal APK: without one, AGP takes it from the ABI's APK, and F-Droid's dex would differ from ours (as in the first 0.3.2 dry run).
-- Store listing text, icon, screenshots and release notes live in `fastlane/metadata/android/{en-US,ru,be}/`. Release notes are `changelogs/<versionCode>.txt` (also the GitHub release's notes) plus identical copies `<versionCode>1.txt` … `<versionCode>4.txt`: F-Droid looks them up by each APK's own code. `release.sh` checks the copies.
+- Store listing text, icon, screenshots and release notes live in `fastlane/metadata/android/{en-US,ru,be,es-ES,ar}/`. Release notes are `changelogs/<versionCode>.txt` (also the GitHub release's notes) plus identical copies `<versionCode>1.txt` … `<versionCode>4.txt`: F-Droid looks them up by each APK's own code. `release.sh` checks the copies.
 
 ## Tech Stack
 
@@ -248,21 +248,31 @@ What keeps a release reproducible:
 
 ## Internationalization (i18n)
 
-All user-facing strings must be defined in Android string resources — never hardcoded in Kotlin. The app supports three locales:
+All user-facing strings must be defined in Android string resources — never hardcoded in Kotlin. The app supports five locales:
 
 - `app/src/main/res/values/strings.xml` — English (default)
 - `app/src/main/res/values-ru/strings.xml` — Russian
 - `app/src/main/res/values-be/strings.xml` — Belarusian
+- `app/src/main/res/values-es/strings.xml` — Spanish (neutral, addresses the user as tú)
+- `app/src/main/res/values-ar/strings.xml` — Arabic (Modern Standard, right to left)
 
-When adding or changing any UI label, you **must** update all three files. The brand name "SPORA" stays hardcoded.
+When adding or changing any UI label, you **must** update all five files. The brand name "SPORA" stays hardcoded.
 
 **Conventions:**
 - Naming: `<scope>_<descriptor>` (e.g. `share_action_title`, `notif_vpn_connected`)
 - Compose: use `stringResource(R.string.…)`
 - Services / non-composable lambdas: use `getString(R.string.…)` or `context.getString(R.string.…)`
 - Parameterized strings: `%1$s` / `%1$d` placeholders
-- Plurals: use `<plurals>` with `one`/`other` for English, `one`/`few`/`many`/`other` for Russian and Belarusian
+- Plurals: use `<plurals>` with `one`/`other` for English, `one`/`few`/`many`/`other` for Russian and Belarusian, `one`/`many`/`other` for Spanish, all six (`zero`/`one`/`two`/`few`/`many`/`other`) for Arabic
 - Escape apostrophes in XML: `Mom\'s Phone`
+- Steps that name a system setting (battery, recent apps) use the words of Android's own Settings in that language
+
+**Arabic and right to left:**
+- `values-ar/bools.xml` sets `arabic_script`, and `SporaTheme` then uses `ArabicTypography` (`ui/theme/Type.kt`): IBM Plex Sans Arabic, no letter-spacing (it breaks the joined letters), no mono for words, larger small labels, taller lines. Take sizes and spacing from `MaterialTheme.typography`; a `copy(fontSize = …, letterSpacing = …)` in place must leave Arabic alone (`LocalArabicScript`). The SPORA wordmark is the `Wordmark` style, Latin everywhere.
+- The Arabic fonts are files of their own, not a `res/font-ar` override: Compose caches a font by resource id for the process's life, so an override would keep the old typeface after a change of language.
+- Links, addresses, tokens and ids run left to right in every language: `TextStyle.ltrData()`, `InputField(ltr = true)`. In `values-ar/strings.xml` such a piece inside a sentence stands between `\u2066` and `\u2069`.
+- A name the user gave, put into a sentence, goes through `String.isolated()` (`Bidi.kt`); names in a list are joined with `R.string.list_separator`.
+- Layout uses start/end, never left/right. An icon that points forward or back is built with `autoMirror = true` (`ui/Icons.kt`); the up and down arrows are not. The activity strip is a time axis and is not mirrored: the newest second is on the right in every language.
 
 ## Required Permissions
 

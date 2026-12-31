@@ -198,6 +198,7 @@ private fun HandoffContent(
         DataField(
             label = stringResource(R.string.feedback_support_address_label),
             value = stringResource(R.string.support_email),
+            ltr = true,
         )
 
         Spacer(modifier = Modifier.height(24.dp))

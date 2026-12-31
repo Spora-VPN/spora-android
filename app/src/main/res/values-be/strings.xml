@@ -26,6 +26,9 @@
     <string name="header_status_offline">АФЛАЙН</string>
     <string name="header_logo_content_desc">Лагатып Spora</string>
 
+    <!-- Between names in the status line -->
+    <string name="list_separator">", "</string>
+
     <!-- Tabs -->
     <string name="tab_share">РАЗДАЧА</string>
     <string name="tab_use">ПАДКЛЮЧЭННЕ</string>

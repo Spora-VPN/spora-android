@@ -1,0 +1,24 @@
+Spora es una VPN para compartir una conexión a internet con alguien de confianza. Una persona comparte su conexión; otra abre un enlace de invitación y se conecta a través de ella.
+
+En lugar del servidor de una VPN comercial, usas una conexión doméstica real: la tuya, la de un amigo o la de un familiar. Los sitios web ven la dirección IP pública de la conexión compartida: si es la de una casa, es una IP residencial normal, no la de un servidor VPN.
+
+<b>Comparte tu internet</b>
+Crea un enlace y envíalo a un familiar o a un amigo que necesite otra vía de acceso a la web. Mientras compartas, podrá usar tu conexión desde donde esté. Ten un enlace distinto para cada persona y activa o desactiva cada uno por separado.
+
+<b>Conéctate a través de un amigo</b>
+Pega el enlace que te envió un amigo y actívalo. Spora configura en tu teléfono una VPN que lleva tu tráfico a través de su dispositivo.
+
+<b>Usa la conexión de casa desde el extranjero</b>
+Deja en casa un dispositivo con Spora como tu propio nodo de salida y conéctate a través de él cuando viajes, para acceder a servicios vinculados a la dirección IP de tu casa o a tu país. Todo sin configurar un servidor VPN ni un router.
+
+<b>Hecha para abrirse paso</b>
+Spora está pensada para conectar donde las redes son hostiles: censura, bloqueos, restricciones geográficas. Funciona aunque los dos teléfonos estén detrás de un NAT o un cortafuegos: los conecta directamente cuando es posible y, cuando no, a través de un repetidor. El repetidor reenvía un tráfico que no puede leer.
+
+<b>Antes de usarla</b>
+Spora es una herramienta de conectividad, no de privacidad. Quien comparte su conexión transporta tu tráfico como lo haría un proveedor de internet, y el teléfono que comparte guarda un registro local de las direcciones a las que llegan sus conexiones. Comparte solo con personas de confianza y conéctate solo a través de personas de confianza.
+Spora cambia la dirección IP que ven los sitios web, no la ubicación GPS de tu teléfono ni el país de tus cuentas, y un sitio web puede aplicar sus propias comprobaciones. El dispositivo que comparte tiene que seguir encendido y con conexión, y la velocidad depende de esa conexión.
+
+<b>Diagnóstico</b>
+Spora guarda en tu teléfono registros de conexión, un registro de la app e informes de fallos. La telemetría, que los envía automáticamente a los desarrolladores para mostrar dónde y cómo las redes bloquean Spora, está desactivada de forma predeterminada. Los registros contienen direcciones de red. Spora comprueba aproximadamente una vez al día si tu cuenta exige la telemetría (por ejemplo, por una promoción a la que te apuntaste); si es así, Spora la activa y te avisa. Los comentarios solo salen cuando los envías tú, desde la app que elijas, con un informe de diagnóstico adjunto.
+
+Spora es software libre (GPL-3.0): https://github.com/Spora-VPN

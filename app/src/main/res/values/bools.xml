@@ -1,0 +1,6 @@
+<resources>
+    <!-- The UI's language is written in the Arabic script (values-ar): its own
+         typeface and type scale, no letter-spacing (ui/theme/Type.kt). Read
+         from the resources, so it always goes with the strings shown. -->
+    <bool name="arabic_script">false</bool>
+</resources>

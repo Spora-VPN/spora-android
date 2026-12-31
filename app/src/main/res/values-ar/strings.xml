@@ -1,0 +1,214 @@
+<resources>
+    <!-- لا أحرف كبيرة في العربية: التسميات القصيرة والحالات والأزرار نصوص
+         عادية قصيرة، بلا تباعد بين الأحرف (انظر ui/theme/Type.kt).
+         \u2066…\u2069 يعزل ما يُقرأ من اليسار إلى اليمين داخل الجملة. -->
+
+    <!-- Common -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_done">تم</string>
+    <string name="action_back_content_desc">رجوع</string>
+    <string name="action_open_settings">فتح الإعدادات</string>
+    <string name="saved_connections_header">الاتصالات المحفوظة</string>
+    <string name="delete_connection_content_desc">حذف الاتصال</string>
+    <string name="empty_list_title">لا شيء هنا بعد</string>
+
+    <!-- Delete confirmation modal -->
+    <string name="delete_modal_header">حذف الاتصال</string>
+    <string name="delete_modal_title">هل أنت متأكد؟</string>
+    <string name="delete_modal_message">سيُحذف هذا الاتصال نهائيًا.</string>
+
+    <!-- Header / Status -->
+    <string name="header_status_connected">متصل: %1$s</string>
+    <string name="header_status_connecting">جارٍ الاتصال: %1$s…</string>
+    <string name="header_status_sharing">المشاركة جارية: %1$s</string>
+    <string name="header_status_starting">جارٍ البدء…</string>
+    <string name="header_status_offline">غير متصل</string>
+    <string name="header_logo_content_desc">شعار Spora</string>
+
+    <!-- Between names in the status line -->
+    <string name="list_separator">"، "</string>
+
+    <!-- Tabs -->
+    <string name="tab_share">مشاركة</string>
+    <string name="tab_use">اتصال</string>
+
+    <!-- Share screen -->
+    <string name="share_action_eyebrow">إنشاء رابط</string>
+    <string name="share_action_eyebrow_busy">لحظة واحدة</string>
+    <string name="share_action_title">شارك الإنترنت لديك</string>
+    <string name="share_action_creating">جارٍ إنشاء الرابط…</string>
+    <string name="share_action_subtitle">أرسل الرابط إلى شخص تثق به.</string>
+    <string name="share_action_subtitle_busy">سنفتح نافذة الإرسال عندما يصبح الرابط جاهزًا.</string>
+    <string name="share_status_sharing">المشاركة جارية</string>
+    <string name="share_status_starting">جارٍ البدء…</string>
+    <string name="share_status_inactive">غير نشط</string>
+    <string name="share_link_content_desc">مشاركة الرابط</string>
+    <string name="share_default_label">الاتصال %1$d</string>
+    <string name="share_empty_body">ستظهر هنا الاتصالات التي تشاركها.</string>
+    <string name="share_new_link">إنشاء رابط جديد</string>
+
+    <!-- Share rename modal -->
+    <string name="share_rename_label">اختر اسمًا لهذه المشاركة</string>
+    <string name="share_rename_placeholder">هاتف أمي</string>
+    <string name="share_rename_hint">يساعدك الاسم على معرفة من يستخدم اتصالك.</string>
+    <string name="share_rename_skip">التخطي</string>
+
+    <!-- Use screen -->
+    <string name="use_action_eyebrow">هل لديك رابط؟</string>
+    <string name="use_action_title">اتصل عبر صديق</string>
+    <string name="use_action_subtitle">الصق الرابط الذي أرسله إليك صديقك.</string>
+    <string name="use_status_connected">متصل</string>
+    <string name="use_status_connecting">جارٍ الاتصال…</string>
+    <string name="use_default_label">اتصال بلا اسم</string>
+    <string name="use_empty_body">عندما يرسل إليك صديق رابطًا، سيظهر هنا.</string>
+
+    <!-- Use modal -->
+    <string name="use_modal_url_label">رابط الاتصال</string>
+    <string name="use_modal_url_placeholder">spora.to/s/…</string>
+    <string name="use_modal_label_label">الاسم (اختياري)</string>
+    <string name="use_modal_label_placeholder">منزل دانا</string>
+    <string name="use_modal_label_helper">يساعدك الاسم على تمييزه لاحقًا.</string>
+    <string name="use_modal_save">حفظ الاتصال</string>
+
+    <!-- Feedback modal -->
+    <string name="feedback_button_content_desc">إرسال ملاحظات</string>
+    <string name="feedback_modal_header">إرسال ملاحظات</string>
+    <string name="feedback_modal_title">ساعدنا على التحسين</string>
+    <string name="feedback_modal_hint">أخبرنا بما حدث من خلل أو بما يمكن تحسينه.</string>
+    <string name="feedback_modal_report_note">يُرفق بالرسالة تقرير تشخيصي: سجلات الاتصال وسجل التطبيق وتقارير الأعطال من الأيام القليلة الماضية. أنت من يرسلها، من التطبيق الذي تختاره.</string>
+    <string name="feedback_subject_label">الموضوع</string>
+    <string name="feedback_subject_placeholder">الاتصال ينقطع باستمرار</string>
+    <string name="feedback_message_label">الرسالة</string>
+    <string name="feedback_message_placeholder">ماذا حدث؟</string>
+    <string name="feedback_send">إرسال</string>
+    <string name="feedback_preparing">جارٍ التحضير…</string>
+    <string name="feedback_chooser_title">إرسال الملاحظات عبر</string>
+    <string name="feedback_handoff_title">أوشكت على الانتهاء</string>
+    <string name="feedback_handoff_message">أكمل الإرسال في التطبيق الذي اخترته: لن يصلنا شيء قبل ذلك. وإذا طلب التطبيق عنوانًا، فاستخدم العنوان أدناه.</string>
+    <string name="feedback_no_report">تعذّر إرفاق التقرير التشخيصي، لذا ستُرسل رسالتك من دونه.</string>
+    <string name="feedback_support_address_label">عنوان الدعم</string>
+    <string name="feedback_send_again">اختيار تطبيق مرة أخرى</string>
+
+    <!-- Settings › Telemetry -->
+    <string name="diagnostics_modal_what">يحتفظ Spora على هذا الجهاز بسجل لكل اتصال وبسجل للتطبيق وبتقارير الأعطال. عند تفعيل القياس عن بُعد، تُرسل إلينا تلقائيًا عبر أي شبكة تستخدمها، بما فيها بيانات الجوّال. وهي تحتوي على عناوين شبكة: عنوانك كما يراه الإنترنت، وعناوين الأجهزة والخوادم التي يتصل بها Spora. ونرى أيضًا العنوان الذي يأتي منه كل إرسال.</string>
+    <string name="diagnostics_modal_why">تبيّن لنا هذه البيانات أين تحجب الشبكات Spora وكيف، وتساعدنا على حل المشكلات.</string>
+    <string name="diagnostics_modal_off">عند إيقاف القياس عن بُعد، لا يُرسل شيء. لكن Spora يتحقق لدينا مرة في اليوم تقريبًا مما إذا كان حسابك يتطلبه، فإن كان كذلك فعّله وأخبرك. أما الملاحظات فيُرفق بها تقرير، ولا تُرسل إلا عندما ترسلها بنفسك.</string>
+    <string name="diagnostics_toggle_label">إرسال بيانات القياس عن بُعد تلقائيًا</string>
+    <string name="diagnostics_upload_failed">لم يكتمل الإرسال الأخير. سيحاول Spora مجددًا.</string>
+    <string name="diagnostics_switch_failed">تعذّر تغيير الإعداد. حاول مرة أخرى.</string>
+    <string name="diagnostics_unavailable">القياس عن بُعد غير متاح حاليًا. سيحاول Spora مجددًا عند فتحه في المرة القادمة، ولا يزال بإمكانك إرسال ملاحظات مع تقرير.</string>
+    <string name="diagnostics_device_id_label">معرّف الجهاز</string>
+    <string name="diagnostics_device_id_hint">اذكره عند التواصل مع الدعم.</string>
+    <string name="diagnostics_last_upload_label">آخر إرسال</string>
+    <string name="diagnostics_last_upload_never">لم يحدث بعد</string>
+
+    <!-- Force notice -->
+    <string name="telemetry_required_header">القياس عن بُعد مطلوب</string>
+    <string name="telemetry_required_title">سيبقى القياس عن بُعد مفعّلًا</string>
+    <string name="telemetry_required_message">يتطلب حسابك تفعيل القياس عن بُعد (على الأرجح لأنك اشتركت في عرض ترويجي). يمكنك إبقاؤه مفعّلًا، أو تسجيل الدخول بحساب آخر، أو التواصل مع الدعم.</string>
+    <string name="telemetry_required_keep">إبقاؤه مفعّلًا</string>
+    <string name="telemetry_required_contact">التواصل مع الدعم</string>
+
+    <!-- The system ended Spora while it shared or connected (OsKills): shown
+         at the next run. %1$s is the date and time it happened -->
+    <string name="os_kill_header">أوقفه هاتفك</string>
+    <string name="os_kill_title_share">توقفت المشاركة</string>
+    <string name="os_kill_title_use">أُغلق اتصالك</string>
+    <string name="os_kill_message_share">%1$s: أغلق هاتفك Spora أثناء مشاركة الإنترنت لديك. تُغلق بعض الهواتف التطبيقات التي تستمر في العمل والشاشة مطفأة، لتوفير البطارية أو الذاكرة.</string>
+    <string name="os_kill_message_use">%1$s: أغلق هاتفك Spora بينما كنت متصلًا. تُغلق بعض الهواتف التطبيقات التي تستمر في العمل والشاشة مطفأة، لتوفير البطارية أو الذاكرة.</string>
+    <string name="os_kill_advice">ليستمر Spora في العمل، اسمح له باستخدام البطارية بلا قيود: في إعدادات تطبيق Spora، افتح «البطارية» واختر «الاستخدام غير المحدّد بقيود» (وفي بعض الهواتف «بلا قيود»).</string>
+    <string name="os_kill_advice_xiaomi">ليستمر Spora في العمل، اقفله في قائمة التطبيقات المستخدمة مؤخرًا: افتح القائمة، واضغط مطوّلًا على Spora، ثم انقر على القفل.</string>
+    <string name="os_kill_open_app_settings">فتح إعدادات التطبيق</string>
+    <string name="os_kill_got_it">حسنًا</string>
+
+    <!-- Settings -->
+    <string name="settings_button_content_desc">الإعدادات</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_relays_label">المُرحِّلات</string>
+    <string name="settings_relays_summary_spora">مُرحِّلات Spora</string>
+    <string name="settings_relays_summary_spora_own">مُرحِّلات Spora ومُرحِّلاتك (%1$d)</string>
+    <string name="settings_relays_summary_own">مُرحِّلاتك فقط (%1$d)</string>
+    <string name="settings_relays_summary_none">لا يوجد: لا يمكن إنشاء روابط جديدة</string>
+    <string name="settings_telemetry_label">القياس عن بُعد</string>
+    <string name="settings_telemetry_on">مفعّل</string>
+    <string name="settings_telemetry_off">متوقف</string>
+    <string name="settings_telemetry_unavailable">غير متاح حاليًا</string>
+    <string name="settings_telemetry_header">القياس عن بُعد</string>
+    <string name="settings_relays_header">المُرحِّلات</string>
+    <string name="settings_relays_intro">يحتاج كل رابط إلى مُرحِّل واحد على الأقل: فمن خلاله يصل من تشاركهم إلى هاتفك أول مرة. وبعد اتصالهم، يحاول Spora الانتقال إلى مسار مباشر.</string>
+    <string name="settings_spora_toggle_label">استخدام مُرحِّلات Spora</string>
+    <string name="settings_spora_toggle_hint">يوفّرها Spora مجانًا. يبقى ما يمر عبرها مشفّرًا من طرف إلى طرف، وهي ترى العناوين المعنية وكمية البيانات المنقولة. لاستخدامها، يُسجَّل هذا الهاتف لدى Spora.</string>
+    <string name="settings_spora_status_ready">جاهزة.</string>
+    <string name="settings_spora_status_checking">جارٍ التحقق…</string>
+    <string name="settings_spora_status_unreachable">تعذّر الوصول إلى Spora. ستستمر المحاولة.</string>
+    <string name="settings_spora_status_not_available">مُرحِّلات Spora غير متاحة لهذا الجهاز حاليًا.</string>
+    <string name="settings_spora_status_unavailable">مُرحِّلات Spora غير متاحة حاليًا. سيحاول Spora مجددًا عند فتحه في المرة القادمة.</string>
+    <string name="settings_own_relays_header">مُرحِّلاتك الخاصة</string>
+    <string name="settings_own_relays_intro">مُرحِّلات تشغّلها بنفسك أو يشغّلها شخص تثق به. تعمل إلى جانب مُرحِّلات Spora أو من دونها.</string>
+    <string name="settings_relay_token_set">رمز الوصول محدّد</string>
+    <string name="settings_relay_no_token">بلا رمز وصول</string>
+    <string name="settings_relay_add">إضافة مُرحِّل</string>
+    <string name="settings_relay_edit_action">تعديل</string>
+    <string name="settings_relay_remove_content_desc">إزالة المُرحِّل</string>
+    <string name="settings_no_relays">من دون مُرحِّلات لا يمكن إنشاء روابط جديدة.</string>
+    <string name="settings_relays_note">المُرحِّلات جزء من كل رابط. تسري هذه الإعدادات على الروابط التي تنشئها من الآن فصاعدًا، أما الروابط الموجودة لديك فتحتفظ بمُرحِّلاتها.</string>
+
+    <!-- Relay editor and removal -->
+    <string name="settings_relay_add_header">إضافة مُرحِّل</string>
+    <string name="settings_relay_edit_header">تعديل المُرحِّل</string>
+    <string name="settings_relay_modal_title">المُرحِّل الخاص بك</string>
+    <string name="settings_relay_address_label">عنوان المُرحِّل</string>
+    <string name="settings_relay_address_helper">بالصيغة \u2066host:port\u2069. لمُرحِّل يعمل ببروتوكول آخر، ضع \u2066nz/\u2069 أو \u2066tcptls/\u2069 في البداية.</string>
+    <string name="settings_relay_token_label">رمز الوصول (اختياري)</string>
+    <string name="settings_relay_token_placeholder">إذا كان المُرحِّل يتطلبه</string>
+    <string name="settings_relay_token_helper">يُرسل إلى المُرحِّل ولا يدخل أبدًا في روابطك.</string>
+    <string name="settings_relay_error_format">أدخله بالصيغة \u2066host:port\u2069، مثل \u2066relay.example.org:443\u2069.</string>
+    <string name="settings_relay_error_protocol">بروتوكول غير معروف. استخدم \u2066nz/\u2069 أو \u2066tcptls/\u2069، أو لا تكتب شيئًا لاستخدام البروتوكول الافتراضي.</string>
+    <string name="settings_relay_error_ipv6">ضع عنوان IPv6 بين قوسين معقوفين: \u2066[2001:db8::1]:443\u2069.</string>
+    <string name="settings_relay_error_port">يجب أن يكون المنفذ رقمًا من 1 إلى 65535.</string>
+    <string name="settings_relay_error_duplicate">هذا المُرحِّل موجود في القائمة بالفعل.</string>
+    <string name="settings_relay_remove_header">إزالة المُرحِّل</string>
+    <string name="settings_relay_remove_message">ستستمر الروابط التي أنشأتها في استخدامه، أما الروابط الجديدة فلا.</string>
+
+    <!-- Errors (user-facing categories, see UserError.kt) -->
+    <string name="error_invalid_url">لا يبدو هذا رابطًا من Spora.</string>
+    <string name="error_connect_failed">تعذّر الاتصال. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="error_app_outdated">يحتاج هذا الرابط إلى إصدار أحدث من Spora. حدّث التطبيق وحاول مرة أخرى.</string>
+    <string name="error_sharer_outdated">الجهاز الذي يشارك هذا الاتصال لديه إصدار أقدم من Spora. اطلب ممن أرسل إليك الرابط أن يحدّث Spora على ذلك الجهاز.</string>
+    <string name="error_share_failed">تعذّر بدء المشاركة. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="error_share_unavailable">المشاركة غير متاحة حاليًا. أعد تشغيل التطبيق وحاول مرة أخرى.</string>
+    <string name="error_share_link_lost">لم يعد هذا الرابط يعمل: أُعيد ضبط بيانات Spora على هذا الهاتف. أنشئ رابطًا جديدًا وأرسله من جديد.</string>
+    <string name="error_no_relays">لا توجد مُرحِّلات لإنشاء رابط بها. فعّل مُرحِّلات Spora أو أضف مُرحِّلاتك في الإعدادات.</string>
+    <string name="error_relays_unreachable">تعذّر الحصول على المُرحِّلات من Spora. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="error_no_spora_relays">لا تتوفر لدى Spora مُرحِّلات لك حاليًا. حاول لاحقًا، أو أضف مُرحِّلاتك في الإعدادات.</string>
+    <string name="error_vpn_permission">يحتاج Spora إلى إذن VPN للاتصال. حاول مرة أخرى واسمح بطلب VPN.</string>
+    <string name="error_vpn_unavailable">تعذّر إعداد نفق VPN. أعد تشغيل التطبيق وحاول مرة أخرى.</string>
+    <string name="error_generic">حدث خطأ ما. حاول مرة أخرى.</string>
+
+    <!-- Share notifications -->
+    <string name="notif_share_title">المشاركة عبر Spora</string>
+    <string name="notif_share_starting">جارٍ البدء…</string>
+    <string name="notif_share_stop_all">إيقاف الكل</string>
+    <string name="notif_share_channel_name">المشاركة عبر Spora</string>
+    <string name="notif_share_channel_desc">إشعار مطلوب أثناء المشاركة</string>
+    <plurals name="notif_share_count">
+        <item quantity="zero">لا تتم مشاركة أي اتصال</item>
+        <item quantity="one">تتم مشاركة اتصال واحد</item>
+        <item quantity="two">تتم مشاركة اتصالين</item>
+        <item quantity="few">تتم مشاركة %1$d اتصالات</item>
+        <item quantity="many">تتم مشاركة %1$d اتصالًا</item>
+        <item quantity="other">تتم مشاركة %1$d اتصال</item>
+    </plurals>
+
+    <!-- VPN notifications -->
+    <string name="notif_vpn_title">Spora VPN</string>
+    <string name="notif_vpn_connecting">جارٍ الاتصال…</string>
+    <string name="notif_vpn_connected">متصل</string>
+    <string name="notif_vpn_connected_name">متصل: %1$s</string>
+    <string name="notif_vpn_error">خطأ: %1$s</string>
+    <string name="notif_vpn_disconnect">قطع الاتصال</string>
+    <string name="notif_vpn_channel_name">Spora VPN</string>
+    <string name="notif_vpn_channel_desc">إشعار مطلوب أثناء اتصال VPN</string>
+</resources>

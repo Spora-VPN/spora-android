@@ -1,0 +1,211 @@
+<resources>
+    <!-- Las microetiquetas, los estados, los botones y la navegación se
+         escriben YA EN MAYÚSCULAS en el origen (regla de diseño), con sus
+         tildes. -->
+
+    <!-- Common -->
+    <string name="action_cancel">CANCELAR</string>
+    <string name="action_delete">ELIMINAR</string>
+    <string name="action_save">GUARDAR</string>
+    <string name="action_done">LISTO</string>
+    <string name="action_back_content_desc">Atrás</string>
+    <string name="action_open_settings">ABRIR AJUSTES</string>
+    <string name="saved_connections_header">CONEXIONES GUARDADAS</string>
+    <string name="delete_connection_content_desc">Eliminar conexión</string>
+    <string name="empty_list_title">Aún no hay nada aquí</string>
+
+    <!-- Delete confirmation modal -->
+    <string name="delete_modal_header">ELIMINAR CONEXIÓN</string>
+    <string name="delete_modal_title">¿Seguro?</string>
+    <string name="delete_modal_message">Esta conexión se eliminará para siempre.</string>
+
+    <!-- Header / Status -->
+    <string name="header_status_connected">CONECTADO: %1$s</string>
+    <string name="header_status_connecting">CONECTANDO: %1$s…</string>
+    <string name="header_status_sharing">COMPARTIENDO: %1$s</string>
+    <string name="header_status_starting">INICIANDO…</string>
+    <string name="header_status_offline">SIN CONEXIÓN</string>
+    <string name="header_logo_content_desc">Logotipo de Spora</string>
+
+    <!-- Between names in the status line -->
+    <string name="list_separator">", "</string>
+
+    <!-- Tabs -->
+    <string name="tab_share">COMPARTIR</string>
+    <string name="tab_use">CONECTAR</string>
+
+    <!-- Share screen -->
+    <string name="share_action_eyebrow">CREAR UN ENLACE</string>
+    <string name="share_action_eyebrow_busy">UN MOMENTO</string>
+    <string name="share_action_title">Comparte tu internet</string>
+    <string name="share_action_creating">Creando tu enlace…</string>
+    <string name="share_action_subtitle">Envía el enlace a alguien de confianza.</string>
+    <string name="share_action_subtitle_busy">Cuando esté listo, abriremos el menú para enviarlo.</string>
+    <string name="share_status_sharing">COMPARTIENDO</string>
+    <string name="share_status_starting">INICIANDO…</string>
+    <string name="share_status_inactive">INACTIVO</string>
+    <string name="share_link_content_desc">Compartir enlace</string>
+    <string name="share_default_label">Conexión %1$d</string>
+    <string name="share_empty_body">Las conexiones que compartas aparecerán aquí.</string>
+    <string name="share_new_link">CREAR UN ENLACE NUEVO</string>
+
+    <!-- Share rename modal -->
+    <string name="share_rename_label">PONLE UN NOMBRE</string>
+    <string name="share_rename_placeholder">Teléfono de mamá</string>
+    <string name="share_rename_hint">El nombre te ayuda a ver quién usa tu conexión.</string>
+    <string name="share_rename_skip">OMITIR</string>
+
+    <!-- Use screen -->
+    <string name="use_action_eyebrow">¿TIENES UN ENLACE?</string>
+    <string name="use_action_title">Conéctate a través de un amigo</string>
+    <string name="use_action_subtitle">Pega el enlace que te enviaron.</string>
+    <string name="use_status_connected">CONECTADO</string>
+    <string name="use_status_connecting">CONECTANDO…</string>
+    <string name="use_default_label">Conexión sin nombre</string>
+    <string name="use_empty_body">Cuando alguien te envíe un enlace, aparecerá aquí.</string>
+
+    <!-- Use modal -->
+    <string name="use_modal_url_label">ENLACE DE CONEXIÓN</string>
+    <string name="use_modal_url_placeholder">spora.to/s/…</string>
+    <string name="use_modal_label_label">NOMBRE (OPCIONAL)</string>
+    <string name="use_modal_label_placeholder">Casa de Dana</string>
+    <string name="use_modal_label_helper">El nombre te ayuda a reconocerla más tarde.</string>
+    <string name="use_modal_save">GUARDAR CONEXIÓN</string>
+
+    <!-- Feedback modal -->
+    <string name="feedback_button_content_desc">Enviar comentarios</string>
+    <string name="feedback_modal_header">ENVIAR COMENTARIOS</string>
+    <string name="feedback_modal_title">Ayúdanos a mejorar</string>
+    <string name="feedback_modal_hint">Cuéntanos qué falló o qué podría ir mejor.</string>
+    <string name="feedback_modal_report_note">Se adjunta un informe de diagnóstico: los registros de conexión, el registro de la app y los informes de fallos de los últimos días. Lo envías tú, desde la app que elijas.</string>
+    <string name="feedback_subject_label">ASUNTO</string>
+    <string name="feedback_subject_placeholder">La conexión se corta</string>
+    <string name="feedback_message_label">MENSAJE</string>
+    <string name="feedback_message_placeholder">¿Qué pasó?</string>
+    <string name="feedback_send">ENVIAR</string>
+    <string name="feedback_preparing">PREPARANDO…</string>
+    <string name="feedback_chooser_title">Enviar comentarios con</string>
+    <string name="feedback_handoff_title">Ya casi está</string>
+    <string name="feedback_handoff_message">Termina el envío en la app que elegiste: hasta que lo hagas, no nos llega nada. Si esa app te pide una dirección, usa la de abajo.</string>
+    <string name="feedback_no_report">No se pudo adjuntar el informe de diagnóstico, así que tu mensaje va sin él.</string>
+    <string name="feedback_support_address_label">DIRECCIÓN DE SOPORTE</string>
+    <string name="feedback_send_again">ELEGIR OTRA VEZ UNA APP</string>
+
+    <!-- Settings › Telemetry -->
+    <string name="diagnostics_modal_what">Spora guarda en este dispositivo un registro de cada conexión, un registro de la app e informes de fallos. Con la telemetría activada, se nos envían automáticamente por la red que estés usando, datos móviles incluidos. Contienen direcciones de red: la tuya, tal como la ve internet, y las de los dispositivos y servidores con los que se conecta Spora. También vemos la dirección desde la que llega cada envío.</string>
+    <string name="diagnostics_modal_why">Nos muestran dónde y cómo las redes bloquean Spora, y nos ayudan a resolver problemas.</string>
+    <string name="diagnostics_modal_off">Con la telemetría desactivada, no se envía nada. Aun así, Spora nos consulta más o menos una vez al día si tu cuenta la exige; si es así, la activa y te avisa. Los comentarios llevan un informe, que solo sale cuando tú lo envías.</string>
+    <string name="diagnostics_toggle_label">Enviar telemetría automáticamente</string>
+    <string name="diagnostics_upload_failed">El último envío no se completó. Spora volverá a intentarlo.</string>
+    <string name="diagnostics_switch_failed">No se pudo cambiar el ajuste. Inténtalo de nuevo.</string>
+    <string name="diagnostics_unavailable">La telemetría no está disponible ahora mismo. Spora volverá a intentarlo la próxima vez que la abras; aún puedes enviar comentarios con un informe.</string>
+    <string name="diagnostics_device_id_label">ID DEL DISPOSITIVO</string>
+    <string name="diagnostics_device_id_hint">Indícalo cuando escribas a soporte.</string>
+    <string name="diagnostics_last_upload_label">ÚLTIMO ENVÍO</string>
+    <string name="diagnostics_last_upload_never">Aún no hay</string>
+
+    <!-- Force notice -->
+    <string name="telemetry_required_header">TELEMETRÍA OBLIGATORIA</string>
+    <string name="telemetry_required_title">La telemetría sigue activada</string>
+    <string name="telemetry_required_message">Tu cuenta exige que la telemetría esté activada (lo más probable es que sea porque te apuntaste a una promoción). Puedes dejarla activada, iniciar sesión con otra cuenta o escribir a soporte.</string>
+    <string name="telemetry_required_keep">DEJARLA ACTIVADA</string>
+    <string name="telemetry_required_contact">ESCRIBIR A SOPORTE</string>
+
+    <!-- The system ended Spora while it shared or connected (OsKills): shown
+         at the next run. %1$s is the date and time it happened -->
+    <string name="os_kill_header">DETENIDA POR TU TELÉFONO</string>
+    <string name="os_kill_title_share">Se dejó de compartir</string>
+    <string name="os_kill_title_use">Se cerró tu conexión</string>
+    <string name="os_kill_message_share">%1$s: tu teléfono cerró Spora mientras compartía tu internet. Algunos teléfonos cierran las apps que siguen trabajando con la pantalla apagada, para ahorrar batería o memoria.</string>
+    <string name="os_kill_message_use">%1$s: tu teléfono cerró Spora mientras tenías la conexión activa. Algunos teléfonos cierran las apps que siguen trabajando con la pantalla apagada, para ahorrar batería o memoria.</string>
+    <string name="os_kill_advice">Para que Spora siga funcionando, deja que use la batería sin restricciones: en los ajustes de la app Spora, abre «Batería» y elige «Sin restricciones».</string>
+    <string name="os_kill_advice_xiaomi">Para que Spora siga funcionando, bloquéala en las apps recientes: abre las apps recientes, mantén pulsada Spora y toca el candado.</string>
+    <string name="os_kill_open_app_settings">ABRIR LOS AJUSTES DE LA APP</string>
+    <string name="os_kill_got_it">ENTENDIDO</string>
+
+    <!-- Settings -->
+    <string name="settings_button_content_desc">Ajustes</string>
+    <string name="settings_title">AJUSTES</string>
+    <string name="settings_relays_label">Repetidores</string>
+    <string name="settings_relays_summary_spora">Los de Spora</string>
+    <string name="settings_relays_summary_spora_own">Los de Spora y los tuyos (%1$d)</string>
+    <string name="settings_relays_summary_own">Solo los tuyos (%1$d)</string>
+    <string name="settings_relays_summary_none">Ninguno: no se pueden crear enlaces nuevos</string>
+    <string name="settings_telemetry_label">Telemetría</string>
+    <string name="settings_telemetry_on">Activada</string>
+    <string name="settings_telemetry_off">Desactivada</string>
+    <string name="settings_telemetry_unavailable">No disponible ahora mismo</string>
+    <string name="settings_telemetry_header">TELEMETRÍA</string>
+    <string name="settings_relays_header">REPETIDORES</string>
+    <string name="settings_relays_intro">Cada enlace necesita al menos un repetidor: a través de él, las personas con las que compartes llegan a tu teléfono por primera vez. Una vez conectadas, Spora intenta pasar a una ruta directa.</string>
+    <string name="settings_spora_toggle_label">Usar los repetidores de Spora</string>
+    <string name="settings_spora_toggle_hint">Spora los ofrece gratis. Lo que pasa por ellos va cifrado de extremo a extremo; ven las direcciones que intervienen y cuántos datos se mueven. Para usarlos, este teléfono se registra en Spora.</string>
+    <string name="settings_spora_status_ready">Todo listo.</string>
+    <string name="settings_spora_status_checking">Comprobando…</string>
+    <string name="settings_spora_status_unreachable">No se pudo contactar con Spora. Se seguirá intentando.</string>
+    <string name="settings_spora_status_not_available">Los repetidores de Spora no están disponibles para este dispositivo ahora mismo.</string>
+    <string name="settings_spora_status_unavailable">Los repetidores de Spora no están disponibles ahora mismo. Spora volverá a intentarlo la próxima vez que la abras.</string>
+    <string name="settings_own_relays_header">TUS REPETIDORES</string>
+    <string name="settings_own_relays_intro">Repetidores que mantienes tú o alguien de confianza. Funcionan junto con los de Spora o por su cuenta.</string>
+    <string name="settings_relay_token_set">CON TOKEN</string>
+    <string name="settings_relay_no_token">SIN TOKEN</string>
+    <string name="settings_relay_add">AÑADIR UN REPETIDOR</string>
+    <string name="settings_relay_edit_action">Editar</string>
+    <string name="settings_relay_remove_content_desc">Quitar repetidor</string>
+    <string name="settings_no_relays">Sin repetidores no se pueden crear enlaces nuevos.</string>
+    <string name="settings_relays_note">Los repetidores forman parte de cada enlace. Estos ajustes se aplican a los enlaces que crees a partir de ahora; los que ya tienes conservan sus repetidores.</string>
+
+    <!-- Relay editor and removal -->
+    <string name="settings_relay_add_header">AÑADIR UN REPETIDOR</string>
+    <string name="settings_relay_edit_header">EDITAR REPETIDOR</string>
+    <string name="settings_relay_modal_title">Tu repetidor</string>
+    <string name="settings_relay_address_label">DIRECCIÓN DEL REPETIDOR</string>
+    <string name="settings_relay_address_helper">host:puerto. Para un repetidor con otro protocolo, pon nz/ o tcptls/ delante.</string>
+    <string name="settings_relay_token_label">TOKEN (OPCIONAL)</string>
+    <string name="settings_relay_token_placeholder">Si el repetidor lo pide</string>
+    <string name="settings_relay_token_helper">Se envía al repetidor y nunca forma parte de tus enlaces.</string>
+    <string name="settings_relay_error_format">Escríbela como host:puerto, por ejemplo relay.example.org:443.</string>
+    <string name="settings_relay_error_protocol">Protocolo desconocido. Usa nz/ o tcptls/, o nada para el predeterminado.</string>
+    <string name="settings_relay_error_ipv6">Pon las direcciones IPv6 entre corchetes: [2001:db8::1]:443.</string>
+    <string name="settings_relay_error_port">El puerto debe ser un número del 1 al 65535.</string>
+    <string name="settings_relay_error_duplicate">Este repetidor ya está en la lista.</string>
+    <string name="settings_relay_remove_header">QUITAR REPETIDOR</string>
+    <string name="settings_relay_remove_message">Los enlaces que ya creaste seguirán usándolo. Los nuevos, no.</string>
+
+    <!-- Errors (user-facing categories, see UserError.kt) -->
+    <string name="error_invalid_url">Esto no parece un enlace de Spora.</string>
+    <string name="error_connect_failed">No se pudo conectar. Revisa tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="error_app_outdated">Este enlace necesita una versión más reciente de Spora. Actualiza la app e inténtalo de nuevo.</string>
+    <string name="error_sharer_outdated">El dispositivo que comparte esta conexión tiene una versión anterior de Spora. Pide a quien te envió el enlace que actualice Spora allí.</string>
+    <string name="error_share_failed">No se pudo empezar a compartir. Revisa tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="error_share_unavailable">No se puede compartir ahora mismo. Reinicia la app e inténtalo de nuevo.</string>
+    <string name="error_share_link_lost">Este enlace ya no funciona: se restablecieron los datos de Spora en este teléfono. Crea un enlace nuevo y vuelve a enviarlo.</string>
+    <string name="error_no_relays">No hay repetidores con los que crear un enlace. Activa los de Spora o añade los tuyos en Ajustes.</string>
+    <string name="error_relays_unreachable">No se pudieron obtener los repetidores de Spora. Revisa tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="error_no_spora_relays">Spora no tiene repetidores para ti ahora mismo. Inténtalo más tarde o añade los tuyos en Ajustes.</string>
+    <string name="error_vpn_permission">Spora necesita permiso de VPN para conectarse. Inténtalo de nuevo y acepta la solicitud de VPN.</string>
+    <string name="error_vpn_unavailable">No se pudo crear el túnel VPN. Reinicia la app e inténtalo de nuevo.</string>
+    <string name="error_generic">Algo salió mal. Inténtalo de nuevo.</string>
+
+    <!-- Share notifications -->
+    <string name="notif_share_title">Spora está compartiendo</string>
+    <string name="notif_share_starting">Iniciando…</string>
+    <string name="notif_share_stop_all">Detener todo</string>
+    <string name="notif_share_channel_name">Compartir con Spora</string>
+    <string name="notif_share_channel_desc">Notificación obligatoria mientras se comparte</string>
+    <plurals name="notif_share_count">
+        <item quantity="one">Compartiendo %1$d conexión</item>
+        <item quantity="many">Compartiendo %1$d conexiones</item>
+        <item quantity="other">Compartiendo %1$d conexiones</item>
+    </plurals>
+
+    <!-- VPN notifications -->
+    <string name="notif_vpn_title">Spora VPN</string>
+    <string name="notif_vpn_connecting">Conectando…</string>
+    <string name="notif_vpn_connected">Conectado</string>
+    <string name="notif_vpn_connected_name">Conectado: %1$s</string>
+    <string name="notif_vpn_error">Error: %1$s</string>
+    <string name="notif_vpn_disconnect">Desconectar</string>
+    <string name="notif_vpn_channel_name">Spora VPN</string>
+    <string name="notif_vpn_channel_desc">Notificación obligatoria mientras la VPN está conectada</string>
+</resources>

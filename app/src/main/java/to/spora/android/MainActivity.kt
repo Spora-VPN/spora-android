@@ -70,12 +70,14 @@ import to.spora.android.ui.SporaIcons
 import to.spora.android.ui.StatusDot
 import to.spora.android.ui.TelemetryRequiredContent
 import to.spora.android.ui.UseScreen
+import to.spora.android.ui.theme.LocalArabicScript
 import to.spora.android.ui.theme.SporaTheme
 import to.spora.android.ui.theme.SurfaceNav
 import to.spora.android.ui.theme.TextMuted
 import to.spora.android.ui.theme.TextOnDark
 import to.spora.android.ui.theme.TextOnDarkMuted
 import to.spora.android.ui.theme.TextPrimary
+import to.spora.android.ui.theme.Wordmark
 
 class MainActivity : ComponentActivity() {
     private var deepLinkUrl = mutableStateOf<String?>(null)
@@ -306,13 +308,13 @@ private fun AppHeader(
         rows += HeaderStatusRow(
             DotState.Active,
             "↓",
-            stringResource(R.string.header_status_connected, activeUseConnection.label.uppercase()),
+            stringResource(R.string.header_status_connected, activeUseConnection.label.uppercase().isolated()),
         )
     } else if (activeUseConnection != null && connectState.isConnecting) {
         rows += HeaderStatusRow(
             DotState.Pending,
             "↓",
-            stringResource(R.string.header_status_connecting, activeUseConnection.label.uppercase()),
+            stringResource(R.string.header_status_connecting, activeUseConnection.label.uppercase().isolated()),
         )
     }
     if (activeShareNames.isNotEmpty()) {
@@ -321,7 +323,9 @@ private fun AppHeader(
             "↑",
             stringResource(
                 R.string.header_status_sharing,
-                activeShareNames.joinToString(", ") { it.uppercase() },
+                activeShareNames.joinToString(stringResource(R.string.list_separator)) {
+                    it.uppercase().isolated()
+                },
             ),
         )
     } else if (shareState.startingIds.isNotEmpty()) {
@@ -356,7 +360,7 @@ private fun AppHeader(
             Column {
                 Text(
                     text = "SPORA",
-                    style = MaterialTheme.typography.titleMedium,
+                    style = Wordmark,
                     color = TextPrimary,
                 )
                 rows.forEachIndexed { i, row ->
@@ -468,7 +472,9 @@ private fun NavItem(
         )
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+            style = MaterialTheme.typography.labelSmall.let {
+                if (LocalArabicScript.current) it else it.copy(fontSize = 10.sp)
+            },
             color = tint,
         )
     }
